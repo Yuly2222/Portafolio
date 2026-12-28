@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Dibujo from "@/components/Dibujo";
 import HeroShards from "@/components/HeroShards";
 import Shards from "@/components/Shards";
 import Tarjeta from "@/components/Tarjeta";
@@ -77,8 +78,17 @@ export default async function Home() {
       <section className="reticula pb-10 pt-12 md:pb-16 md:pt-20">
         <h2 className="ancha px-4 pb-6 whitespace-nowrap text-[7.3vw] md:px-8 md:pb-10 lg:text-7xl">Lo que ofrezco</h2>
         <div className="grid gap-5 px-4 md:px-8 md:max-lg:snap-x md:max-lg:scroll-px-8 md:max-lg:auto-cols-[21rem] md:max-lg:grid-flow-col md:max-lg:overflow-x-auto md:max-lg:pb-4 lg:grid-cols-3">
-          {disciplinas.map((disciplina) => (
-            <Tarjeta key={disciplina.slug} disciplina={disciplina} total={totales[disciplina.slug]} />
+          {disciplinas.map(({ slug, label, descripcion }) => (
+            <Tarjeta
+              key={slug}
+              href={`/${slug}`}
+              mundo={slug}
+              titulo={label}
+              descripcion={descripcion}
+              pie={totales[slug]}
+            >
+              <Dibujo slug={slug} />
+            </Tarjeta>
           ))}
         </div>
       </section>

@@ -1,0 +1,36 @@
+<svg viewBox="-2 -2 1084 304" role="img" aria-label="Cómo funciona el prototipo: la cámara ve la etiqueta de la prenda, reacTIVision reconoce la ficha y avisa a Processing, que mueve la pantalla y los sonidos. Las pantallas vienen de Figma y el teclado sirve de respaldo.">
+<defs>
+<marker id="sistema-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+<path d="M0 0 10 5 0 10Z" fill="var(--hueso)"/>
+</marker>
+</defs>
+<rect x="0" y="20" width="176" height="70" rx="6" fill="#11353b" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="88" y="51" text-anchor="middle" font-size="14" font-weight="700" fill="var(--hueso)">Etiqueta</text>
+<text x="88" y="68" text-anchor="middle" font-size="12.5" fill="var(--hueso)">ficha 0 a 9 en cartón</text>
+<rect x="226" y="20" width="176" height="70" rx="6" fill="var(--tinta)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="314" y="51" text-anchor="middle" font-size="14" font-weight="700" fill="var(--hueso)">Cámara</text>
+<text x="314" y="68" text-anchor="middle" font-size="12.5" fill="var(--hueso)">ve la etiqueta</text>
+<rect x="452" y="20" width="176" height="70" rx="6" fill="var(--tinta)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="540" y="51" text-anchor="middle" font-size="14" font-weight="700" fill="var(--hueso)">reacTIVision</text>
+<text x="540" y="68" text-anchor="middle" font-size="12.5" fill="var(--hueso)">reconoce la ficha</text>
+<rect x="678" y="20" width="176" height="70" rx="6" fill="var(--amarillo)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="766" y="51" text-anchor="middle" font-size="14" font-weight="700" fill="var(--tinta)">Processing</text>
+<text x="766" y="68" text-anchor="middle" font-size="12.5" fill="var(--tinta)">flujo, animación, sonido</text>
+<rect x="904" y="20" width="176" height="70" rx="6" fill="var(--cian)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="992" y="51" text-anchor="middle" font-size="14" font-weight="700" fill="var(--tinta)">Pantalla</text>
+<text x="992" y="68" text-anchor="middle" font-size="12.5" fill="var(--tinta)">el maniquí se viste</text>
+<polyline points="176,55 224,55" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#sistema-a)"/>
+<polyline points="402,55 450,55" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#sistema-a)"/>
+<polyline points="628,55 676,55" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#sistema-a)"/>
+<polyline points="854,55 902,55" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#sistema-a)"/>
+<text x="653" y="46" text-anchor="middle" font-size="12.5" fill="var(--hueso)">TUIO</text>
+<rect x="452" y="170" width="176" height="70" rx="6" fill="#11353b" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="540" y="201" text-anchor="middle" font-size="14" font-weight="700" fill="var(--hueso)">Figma</text>
+<text x="540" y="218" text-anchor="middle" font-size="12.5" fill="var(--hueso)">nueve pantallas</text>
+<rect x="904" y="170" width="176" height="70" rx="6" fill="#11353b" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="992" y="201" text-anchor="middle" font-size="14" font-weight="700" fill="var(--hueso)">Teclado</text>
+<text x="992" y="218" text-anchor="middle" font-size="12.5" fill="var(--hueso)">respaldo sin fichas</text>
+<polyline points="628,205 735,205 735,92" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#sistema-a)"/>
+<polyline points="904,205 797,205 797,92" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#sistema-a)"/>
+<text x="0" y="285" text-anchor="start" font-size="12.5" fill="var(--hueso)">La idea para 2030: cada prenda trae ese código en su etiqueta, como pasaporte digital de producto.</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg viewBox="-2 -2 1084 304" role="img" aria-label="Incidente de la página vacía. Antes: el código de seguridad del HTML se fijaba al compilar y no coincidía con el del encabezado, y el navegador bloqueaba los scripts. Después: ambos se generan en la misma visita y coinciden.">
+<defs>
+<marker id="pagina-vacia-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+<path d="M0 0 10 5 0 10Z" fill="var(--hueso)"/>
+</marker>
+<marker id="pagina-vacia-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+<path d="M0 0 10 5 0 10Z" fill="var(--magenta)"/>
+</marker>
+</defs>
+<text x="0" y="20" font-size="15" font-weight="700" fill="var(--hueso)" text-anchor="start">Antes</text>
+<rect x="0" y="36" width="230" height="64" rx="6" fill="var(--tinta)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="115" y="64.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--hueso)">HTML hecho al compilar</text>
+<text x="115" y="81.5" text-anchor="middle" font-size="12.5" fill="var(--hueso)">sin el código de la visita</text>
+<polyline points="230,68 408,68" fill="none" stroke="var(--magenta)" stroke-width="2" marker-end="url(#pagina-vacia-ar)"/>
+<text x="319" y="58" text-anchor="middle" font-size="12.5" fill="var(--magenta)">no coincide</text>
+<rect x="410" y="36" width="250" height="64" rx="6" fill="var(--tinta)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="535" y="64.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--hueso)">Encabezado de seguridad</text>
+<text x="535" y="81.5" text-anchor="middle" font-size="12.5" fill="var(--hueso)">código nuevo en cada visita</text>
+<polyline points="660,68 798,68" fill="none" stroke="var(--magenta)" stroke-width="2" marker-end="url(#pagina-vacia-ar)"/>
+<rect x="800" y="36" width="280" height="64" rx="6" fill="var(--magenta)" stroke="var(--magenta)" stroke-width="1.5"/>
+<text x="940" y="64.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--tinta)">Scripts bloqueados</text>
+<text x="940" y="81.5" text-anchor="middle" font-size="12.5" fill="var(--tinta)">el contenido queda invisible</text>
+<line x1="0" x2="1080" y1="135" y2="135" stroke="var(--hueso)" stroke-opacity=".25"/>
+<text x="0" y="170" font-size="15" font-weight="700" fill="var(--hueso)" text-anchor="start">Después: await headers() en el layout raíz</text>
+<rect x="0" y="188" width="230" height="64" rx="6" fill="var(--amarillo)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="115" y="216.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--tinta)">HTML hecho en cada visita</text>
+<text x="115" y="233.5" text-anchor="middle" font-size="12.5" fill="var(--tinta)">código abc123</text>
+<polyline points="230,220 408,220" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#pagina-vacia-a)"/>
+<text x="319" y="210" text-anchor="middle" font-size="12.5" fill="var(--hueso)">coincide</text>
+<rect x="410" y="188" width="250" height="64" rx="6" fill="var(--amarillo)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="535" y="216.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--tinta)">Encabezado de seguridad</text>
+<text x="535" y="233.5" text-anchor="middle" font-size="12.5" fill="var(--tinta)">código abc123</text>
+<polyline points="660,220 798,220" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#pagina-vacia-a)"/>
+<rect x="800" y="188" width="280" height="64" rx="6" fill="var(--cian)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="940" y="216.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--tinta)">Scripts permitidos</text>
+<text x="940" y="233.5" text-anchor="middle" font-size="12.5" fill="var(--tinta)">la página carga completa</text>
+<text x="0" y="285" font-size="12.5" font-weight="500" fill="var(--hueso)" text-anchor="start">Costo aceptado: la página principal deja de servirse como archivo estático.</text>
+</svg>

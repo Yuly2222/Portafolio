@@ -10,7 +10,7 @@ const tabClass = "pestana flex h-11 items-center px-1.5 sm:px-6";
 export default function Header() {
   const pathname = usePathname();
   const enContacto = useSeccionActiva("contacto") === "contacto";
-  const pagina = disciplinas.find(({ slug }) => pathname === `/${slug}`)?.slug;
+  const pagina = disciplinas.find(({ slug }) => pathname.split("/")[1] === slug)?.slug;
   const activa = enContacto ? "contacto" : pagina;
 
   return (
@@ -33,7 +33,7 @@ export default function Header() {
             href={`/${slug}`}
             data-mundo={slug}
             data-activa={activa === slug}
-            aria-current={pagina === slug ? "page" : undefined}
+            aria-current={pathname === `/${slug}` ? "page" : pagina === slug ? "true" : undefined}
             className={tabClass}
           >
             {label}

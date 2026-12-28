@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import DevHint from "@/components/DevHint";
+import Image from "next/image";
+import Dibujo from "@/components/Dibujo";
 import PageTitle from "@/components/PageTitle";
-import PhotoGrid from "@/components/PhotoGrid";
 import Shards from "@/components/Shards";
+import Tarjeta from "@/components/Tarjeta";
 import { disciplinas, proyectos } from "@/data/site";
 import { getPhotos } from "@/lib/photos";
 
@@ -14,67 +15,43 @@ export const metadata: Metadata = {
 };
 
 export default async function Diseno() {
-  const conImagenes = await Promise.all(
+  const conPortada = await Promise.all(
     proyectos.map(async (proyecto) => ({
       ...proyecto,
-      imagenes: await getPhotos(`diseno/${proyecto.slug}`, proyecto.titulo),
+      portada: (await getPhotos(`diseno/${proyecto.slug}`, proyecto.titulo))[0],
     })),
   );
 
   return (
     <div data-mundo={disciplina.slug}>
       <PageTitle disciplina={disciplina} />
-      <div className="flow-root bg-amarillo text-tinta">
-        {conImagenes.map((p) => (
-          <article key={p.slug} className="border-t-4 border-tinta pb-16 pt-6 md:pb-24">
-            <div className="px-4 md:px-8">
-              <p className="flex justify-between gap-6 font-bold md:text-lg">
-                <span>{p.rol}</span>
-                <span>{p.year}</span>
-              </p>
-              <h2 className="estrecha mt-6 text-[15vw] md:text-[9vw]">{p.titulo}</h2>
-              <p className="mt-6 max-w-[36ch] text-xl font-semibold leading-snug md:text-3xl">
-                {p.resumen}
-              </p>
-              <dl className="my-10 grid gap-8 text-lg leading-relaxed md:grid-cols-2 md:gap-16">
-                {p.problema && (
-                  <div>
-                    <dt className="font-extrabold">El problema</dt>
-                    <dd className="max-w-[52ch]">{p.problema}</dd>
-                  </div>
-                )}
-                {p.decisiones && (
-                  <div>
-                    <dt className="font-extrabold">Lo que decidí</dt>
-                    <dd>
-                      <ul className="ml-5 max-w-[52ch] list-[square] space-y-2 marker:text-magenta">
-                        {p.decisiones.map((decision) => (
-                          <li key={decision}>{decision}</li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-                )}
-                {p.resultado && (
-                  <div>
-                    <dt className="font-extrabold">Qué cambió</dt>
-                    <dd className="max-w-[52ch]">{p.resultado}</dd>
-                  </div>
-                )}
-              </dl>
-            </div>
-            {p.imagenes.length > 0 ? (
-              <PhotoGrid photos={p.imagenes} />
-            ) : (
-              <DevHint>Agrega imágenes en public/images/diseno/{p.slug}/</DevHint>
-            )}
-          </article>
-        ))}
-        <DevHint>
-          Agrega más proyectos en src/data/site.ts, en la lista “proyectos”.
-        </DevHint>
-      </div>
       <Shards de="var(--amarillo)" a="var(--tinta)" />
+      <section className="reticula pb-16 pt-10 md:pb-24 md:pt-16">
+        <h2 className="ancha px-4 pb-6 text-[10vw] text-amarillo md:px-8 md:pb-10 md:text-7xl">
+          Proyectos
+        </h2>
+        <div className="fila-tarjetas grid snap-x scroll-px-4 auto-cols-[17rem] grid-flow-col gap-4 overflow-x-auto px-4 pb-4 md:scroll-px-8 md:px-8">
+          {conPortada.map(({ slug, titulo, rol, year, portada }) => (
+            <Tarjeta
+              key={slug}
+              href={`/diseno/${slug}`}
+              mundo={disciplina.slug}
+              titulo={titulo}
+              descripcion={rol}
+              pie={String(year)}
+              chica
+            >
+              {portada ? (
+                <span className="tarjeta-foto relative block aspect-[4/3]">
+                  <Image src={portada.src} alt="" fill sizes="17rem" className="object-cover" />
+                </span>
+              ) : (
+                <Dibujo slug={disciplina.slug} />
+              )}
+            </Tarjeta>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

@@ -52,6 +52,7 @@ export type Proyecto = {
   problema?: string;
   decisiones?: string[];
   resultado?: string;
+  enlaces?: { texto: string; href: string }[];
 };
 
 /**
@@ -61,26 +62,25 @@ export type Proyecto = {
  */
 export const proyectos: Proyecto[] = [
   {
-    slug: "este-portafolio",
-    titulo: "Este portafolio",
+    // El caso completo está en src/casos/cotambora-web/index.tsx
+    slug: "cotambora-web",
+    titulo: "Cotambora web",
     year: 2026,
-    rol: "Diseño de interacción y dirección visual",
-    resumen: "Un solo sitio para tres oficios que se miran de formas distintas.",
-    problema:
-      "Diseño, fotografía e ilustración compartían una página pensada solo para fotos. Quien buscaba una cosa tenía que pasar por las demás.",
-    decisiones: [
-      "Un color por disciplina, para saber siempre en qué parte del sitio estás.",
-      "Navegación visible en el celular, sin menú escondido.",
-      "Fotos en su encuadre original y un visor que se maneja con teclado.",
-      "Las animaciones se detienen solas y se apagan si el sistema pide menos movimiento.",
+    rol: "Mejora del diseño de un sitio web",
+    resumen:
+      "Rediseño del sitio web de Cotambora para que una empresa vea los shows, conozca los precios y cotice su evento.",
+    enlaces: [
+      { texto: "Visitar el sitio", href: "https://www.corporacioncotambora.org" },
     ],
   },
   {
-    slug: "cota-se-cuenta-en-copla",
-    titulo: "Cota se cuenta en copla",
-    year: 2020,
-    rol: "Diseño de portada",
-    resumen: "Portada del libro. Primer lugar.",
+    // El caso completo está en src/casos/hilo/index.tsx
+    slug: "hilo",
+    titulo: "HILO",
+    year: 2026,
+    rol: "App de compra consciente de ropa",
+    resumen:
+      "Prototipo de una tienda de ropa que, antes de pagar, te invita a mirar tu clóset. Diseño de interacción sostenible.",
   },
 ];
 

@@ -1,0 +1,43 @@
+<svg viewBox="-2 -2 1084 334" role="img" aria-label="Recorrido del visitante. Antes: inicio, siete agrupaciones completas a la vista, contacto genérico, con salida a YouTube. Después: inicio, lista de servicios cerrada, página del servicio con precio y videos, contacto con el mensaje ya empezado.">
+<defs>
+<marker id="recorrido-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+<path d="M0 0 10 5 0 10Z" fill="var(--hueso)"/>
+</marker>
+<marker id="recorrido-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+<path d="M0 0 10 5 0 10Z" fill="var(--magenta)"/>
+</marker>
+</defs>
+<text x="0" y="22" font-size="15" font-weight="700" fill="var(--hueso)" text-anchor="start">Antes (hasta el 22 de diciembre)</text>
+<rect x="0" y="40" width="170" height="70" rx="6" fill="var(--tinta)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="85" y="71.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--hueso)">Inicio</text>
+<text x="85" y="88.5" text-anchor="middle" font-size="12.5" fill="var(--hueso)">carrusel de afiches</text>
+<polyline points="170,75 248,75" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#recorrido-a)"/>
+<rect x="250" y="40" width="290" height="70" rx="6" fill="#11353b" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="395" y="71.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--hueso)">Siete agrupaciones abiertas</text>
+<text x="395" y="88.5" text-anchor="middle" font-size="12.5" fill="var(--hueso)">hay que pasar por todas</text>
+<polyline points="540,75 698,75" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#recorrido-a)"/>
+<text x="619" y="66" text-anchor="middle" font-size="12.5" fill="var(--hueso)">sigue bajando</text>
+<rect x="700" y="40" width="180" height="70" rx="6" fill="var(--tinta)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="790" y="71.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--hueso)">Contacto</text>
+<text x="790" y="88.5" text-anchor="middle" font-size="12.5" fill="var(--hueso)">mensaje en blanco</text>
+<polyline points="395,110 395,138" fill="none" stroke="var(--magenta)" stroke-width="2" marker-end="url(#recorrido-ar)"/>
+<text x="410" y="130" text-anchor="start" font-size="12.5" fill="var(--magenta)">“Conoce más” saca al visitante a YouTube</text>
+<line x1="0" x2="1080" y1="165" y2="165" stroke="var(--hueso)" stroke-opacity=".25"/>
+<text x="0" y="197" font-size="15" font-weight="700" fill="var(--hueso)" text-anchor="start">Después (desde el 22 de diciembre)</text>
+<rect x="0" y="215" width="170" height="70" rx="6" fill="var(--tinta)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="85" y="246.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--hueso)">Inicio</text>
+<text x="85" y="263.5" text-anchor="middle" font-size="12.5" fill="var(--hueso)">qué hacen y dónde</text>
+<polyline points="170,250 248,250" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#recorrido-a)"/>
+<rect x="250" y="215" width="200" height="70" rx="6" fill="var(--tinta)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="350" y="246.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--hueso)">Lista de servicios</text>
+<text x="350" y="263.5" text-anchor="middle" font-size="12.5" fill="var(--hueso)">se abre la que interesa</text>
+<polyline points="450,250 528,250" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#recorrido-a)"/>
+<rect x="530" y="215" width="220" height="70" rx="6" fill="var(--amarillo)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="640" y="246.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--tinta)">Página del servicio</text>
+<text x="640" y="263.5" text-anchor="middle" font-size="12.5" fill="var(--tinta)">precio, videos, descripción</text>
+<polyline points="750,250 828,250" fill="none" stroke="var(--hueso)" stroke-width="2" marker-end="url(#recorrido-a)"/>
+<rect x="830" y="215" width="250" height="70" rx="6" fill="var(--cian)" stroke="var(--hueso)" stroke-width="1.5"/>
+<text x="955" y="246.5" text-anchor="middle" font-weight="700" font-size="14" fill="var(--tinta)">Contacto</text>
+<text x="955" y="263.5" text-anchor="middle" font-size="12.5" fill="var(--tinta)">“quiero cotizar Orquesta Tropical”</text>
+<text x="0" y="318" font-size="13" font-weight="500" fill="var(--hueso)" text-anchor="start">El botón de WhatsApp acompaña todo el recorrido, en cualquier página.</text>
+</svg>

@@ -27,7 +27,7 @@ public/images/
 - Se ordenan por nombre de archivo. Usa `01-`, `02-` para controlar el orden.
 - El nombre del archivo es el texto alternativo: `03-retrato-ventana.jpg` se lee "retrato ventana". Con nombres de cámara (`IMG_0063`) se usa "Retratos, imagen 3", así que conviene renombrarlas.
 
-**Proyecto de diseño:** agrega un objeto a `proyectos` en `site.ts` y crea `public/images/diseno/<slug>/`. `problema`, `decisiones` y `resultado` son opcionales.
+**Proyecto de diseño:** agrega un objeto a `proyectos` en `site.ts` y crea `public/images/diseno/<slug>/`. `problema`, `decisiones`, `resultado` y `enlaces` son opcionales. Su tarjeta en `/diseno` (con la primera imagen) y su página `/diseno/<slug>` se crean solas. Para un caso de estudio largo con diagramas, crea `src/casos/<slug>/index.tsx` con las piezas de `src/casos/partes.tsx` y regístralo en `src/app/diseno/[slug]/page.tsx`.
 
 **Serie de fotos:** agrega `{ slug, label }` a `categories` y crea su carpeta.
 
