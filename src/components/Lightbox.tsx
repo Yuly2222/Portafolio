@@ -45,7 +45,7 @@ export default function Lightbox({
     <dialog
       ref={dialogRef}
       onClose={onClose}
-      className="m-auto max-h-dvh max-w-none bg-transparent p-0 open:flex open:motion-safe:animate-fade-in"
+      className="m-auto max-h-dvh max-w-none bg-transparent p-0 text-hueso open:flex"
     >
       {photo && (
         <div
@@ -59,7 +59,7 @@ export default function Lightbox({
             type="button"
             aria-label="Cerrar"
             onClick={onClose}
-            className="absolute right-4 top-4 text-white/80 hover:text-white"
+            className="absolute right-2 top-2 p-2 text-white/80 hover:text-white"
           >
             <X size={28} />
           </button>

@@ -1,28 +1,26 @@
 import type { Metadata } from "next";
-import { Inter, Archivo_Black } from "next/font/google";
+import { Archivo } from "next/font/google";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Intro from "@/components/Intro";
+import { TransitionReady } from "@/components/TransitionLink";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
-const archivoBlack = Archivo_Black({
-  variable: "--font-archivo-black",
-  weight: "400",
-  subsets: ["latin"],
-});
+const title = `${siteConfig.name} — ${siteConfig.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: {
-    default: `${siteConfig.name} — ${siteConfig.heroTitle} ${siteConfig.heroSubtitle}`,
-    template: `%s — ${siteConfig.name}`,
-  },
+  title: { default: title, template: `%s — ${siteConfig.name}` },
   description: siteConfig.bio,
   openGraph: {
-    title: `${siteConfig.name} — ${siteConfig.heroTitle} ${siteConfig.heroSubtitle}`,
+    title,
     description: siteConfig.bio,
     url: siteConfig.siteUrl,
     siteName: siteConfig.name,
@@ -34,10 +32,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${archivoBlack.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${archivo.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
-        {children}
+      <body className="font-sans">
+        <Intro />
+        <TransitionReady />
+        <Header />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

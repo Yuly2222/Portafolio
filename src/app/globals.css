@@ -1,74 +1,624 @@
 @import "tailwindcss";
 
 :root {
-  --background: #08090d;
-  --foreground: #f5f5f5;
-  --muted: #9a9ba3;
+  color-scheme: dark;
+  --tinta: #05040f;
+  --hueso: #f2f1ff;
+  --amarillo: #fbff12;
+  --magenta: #ff0a78;
+  --cian: #5ef2ff;
+  --rojo: #f42b55;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-archivo-black);
+  --color-tinta: var(--tinta);
+  --color-hueso: var(--hueso);
+  --color-amarillo: var(--amarillo);
+  --color-magenta: var(--magenta);
+  --color-cian: var(--cian);
+  --color-mundo: var(--mundo);
+  --font-sans: var(--font-archivo);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--tinta);
+  color: var(--hueso);
+}
+
+/* Cada disciplina tiene su color: el elemento con data-mundo lo define. */
+[data-mundo="diseno"] {
+  --mundo: var(--amarillo);
+}
+[data-mundo="fotografia"] {
+  --mundo: var(--magenta);
+}
+[data-mundo="ilustracion"] {
+  --mundo: var(--cian);
+}
+[data-mundo="contacto"] {
+  --mundo: var(--rojo);
 }
 
 ::selection {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--magenta);
+  color: var(--tinta);
+}
+
+:focus-visible {
+  outline: 3px solid var(--magenta);
+  outline-offset: 3px;
 }
 
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.92);
+  background: rgb(5 4 15 / 0.95);
 }
 
-/* --- Movimiento ------------------------------------------------------- */
+/* --- Letra: una sola familia, de muy ancha a muy estrecha ---------------- */
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
+.ancha {
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.estrecha {
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* --- Portada ------------------------------------------------------------- */
+
+.portada {
+  background:
+    linear-gradient(transparent 75%, var(--tinta)),
+    linear-gradient(150deg, #1d171c 35%, #3a1230 75%, #1d171c);
+}
+/* El fotograma fijo se ve mientras carga el video y con movimiento reducido. */
+.portada-video {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+  background: url("/video/portada.webp") 50% 30% / cover;
+  mask-image: linear-gradient(transparent, #000 22%, #000 70%, transparent);
+}
+.portada-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+/* Amarillo macizo; debajo quedan las fotos, que solo se ven durante `cortes`. */
+.nombre {
+  font-size: 31.8vw;
+  line-height: 0.8;
+  padding: 0.03em 0.03em 0.03em 0.02em;
+  background:
+    linear-gradient(var(--amarillo), var(--amarillo)) 0 0 / 100% 100% no-repeat,
+    url("/images/poster/portada.webp") 0 0 / 100% 600%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+@media (min-width: 48rem) {
+  .nombre {
+    font-size: 19vw;
+    white-space: nowrap;
   }
 }
-@keyframes fade-in {
-  from {
-    opacity: 0;
+/* Dos nombres para lo mismo: así el hover vuelve a lanzar la animación. */
+@keyframes cortes {
+  0% {
+    background-size: 0 100%, 100% 600%;
+    background-position: 0 0, 0 0;
+  }
+  99.9% {
+    background-size: 0 100%, 100% 600%;
+    background-position: 0 0, 0 100%;
+  }
+  100% {
+    background-size: 100% 100%, 100% 600%;
+    background-position: 0 0, 0 100%;
   }
 }
-@keyframes drift {
+@keyframes cortes-otra-vez {
+  0% {
+    background-size: 0 100%, 100% 600%;
+    background-position: 0 0, 0 0;
+  }
+  99.9% {
+    background-size: 0 100%, 100% 600%;
+    background-position: 0 0, 0 100%;
+  }
+  100% {
+    background-size: 100% 100%, 100% 600%;
+    background-position: 0 0, 0 100%;
+  }
+}
+
+.rayas {
+  background: linear-gradient(90deg, var(--amarillo), var(--rojo));
+  /* Rayas que se van engrosando hasta unirse con la etiqueta. */
+  clip-path: polygon(4.0% 0, 7.5% 0, 3.5% 100%, 0.0% 100%, 4.0% 0, 14.6% 0, 18.9% 0, 14.9% 100%, 10.6% 100%, 14.6% 0, 25.2% 0, 30.4% 0, 26.4% 100%, 21.2% 100%, 25.2% 0, 35.8% 0, 41.8% 0, 37.8% 100%, 31.8% 100%, 35.8% 0, 46.4% 0, 53.3% 0, 49.3% 100%, 42.4% 100%, 46.4% 0, 57.0% 0, 64.8% 0, 60.8% 100%, 53.0% 100%, 57.0% 0, 67.6% 0, 76.2% 0, 72.2% 100%, 63.6% 100%, 67.6% 0, 78.2% 0, 87.7% 0, 83.7% 100%, 74.2% 100%, 78.2% 0, 88.8% 0, 99.1% 0, 95.1% 100%, 84.8% 100%, 88.8% 0);
+}
+.etiqueta {
+  background: var(--rojo);
+  color: var(--tinta);
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: skewX(-12deg);
+}
+
+/* --- Título partido entre dos fondos ------------------------------------- */
+
+.partido {
+  background: linear-gradient(var(--tinta) 50%, var(--mundo) 50%);
+}
+.partido h1 {
+  /* --em: ancho de la palabra en em, para que llene la pantalla */
+  font-size: calc(94vw / var(--em));
+  line-height: 1;
+  padding-block: 0.08em;
+  white-space: nowrap;
+  text-align: center;
+  background:
+    linear-gradient(var(--tinta), var(--tinta)) bottom / 100% 50% no-repeat,
+    var(--lamina) top / 100% 60% no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* --- Animación de carga --------------------------------------------------- */
+
+/* Oculta por defecto: solo existe si el sistema permite movimiento. */
+.intro {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* El magenta asoma detrás del visor al salir, como en el cambio de página. */
+  .intro {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    --emblema: clamp(2.2rem, 4vw, 3.5rem);
+    --ala: 7svh;
+    background: var(--magenta);
+    animation: barras-salen 0.55s 2.84s cubic-bezier(0.5, 0, 0.3, 1) both;
+  }
+  /* En celular las líneas de abajo suben para no pisar los indicadores. */
+  @media (max-width: 48rem) {
+    .intro {
+      --ala: 17svh;
+    }
+  }
+  .intro-visor {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: radial-gradient(circle, #0b0b0d 45%, #0f1022);
+    color: var(--cian);
+    animation: barras-salen 0.55s 2.7s cubic-bezier(0.5, 0, 0.3, 1) both;
+  }
+  .intro svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  /* 1. El emblema se enciende al centro y baja a su puesto. */
+  .intro-emblema {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--emblema);
+    margin: calc(var(--emblema) / -2);
+    stroke-width: 5 !important;
+    animation:
+      intro-encender 0.6s 0.1s steps(1) both,
+      intro-bajar 0.4s 0.85s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  }
+  @keyframes intro-encender {
+    0% { opacity: 0; }
+    20% { opacity: 0.35; }
+    55% { opacity: 0.12; }
+    75%, 100% { opacity: 1; filter: drop-shadow(0 0 12px currentColor); }
+  }
+  @keyframes intro-bajar {
+    to { transform: translateY(calc(50svh - var(--ala) - min(92vw, 62rem) * 0.095)) scale(0.8); }
+  }
+
+  /* 2. Las líneas se abren desde el centro. */
+  .intro-alas {
+    position: absolute;
+    left: 50%;
+    width: min(92vw, 62rem);
+    margin-left: calc(min(92vw, 62rem) / -2);
+  }
+  .intro-alas path:not(.intro-luz) {
+    stroke-dasharray: 1;
+    opacity: 0.7;
+    animation: intro-trazar 0.75s 1.1s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+  @keyframes intro-trazar {
+    from { stroke-dashoffset: 1; opacity: 0; }
+  }
+  .intro .intro-luz {
+    fill: currentColor;
+    animation: intro-aparecer 0.2s 1.05s both;
+  }
+  .intro-esquina {
+    width: clamp(2rem, 5vw, 4rem);
+    opacity: 0.6;
+    animation: intro-esquina 0.4s 1.45s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+  @keyframes intro-esquina {
+    from { opacity: 0; transform: translate(60%, 60%); }
+  }
+  @keyframes intro-aparecer {
+    from { opacity: 0; }
+  }
+
+  /* 3. La mira busca, encuentra y enfoca. */
+  .intro-mira {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(6rem, 13vw, 11rem);
+    translate: -50% -50%;
+    animation: intro-enfocar 1.45s 1.15s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  @keyframes intro-enfocar {
+    0% { opacity: 0; transform: scale(1.9) rotate(-60deg); filter: blur(6px); }
+    30% { opacity: 0.45; transform: translate(-16%, 10%) scale(1.25) rotate(-20deg); filter: blur(3px); }
+    60% { opacity: 0.6; transform: translate(12%, -8%) scale(1.1) rotate(15deg); filter: blur(1.5px); }
+    85% { opacity: 1; transform: scale(0.88) rotate(45deg); filter: none; color: var(--cian); }
+    86%, 100% { opacity: 1; transform: scale(0.88) rotate(45deg); filter: none; color: var(--amarillo); }
+  }
+
+  /* 4. Indicadores: las disciplinas a la izquierda, la carga a la derecha. */
+  .intro-disciplinas,
+  .intro-carga {
+    position: absolute;
+    bottom: 5svh;
+    font-size: clamp(0.7rem, 1.1vw, 0.95rem);
+    font-weight: 700;
+    line-height: 1.7;
+    text-transform: uppercase;
+    animation: intro-aparecer 0.2s 1.3s both;
+  }
+  .intro-disciplinas {
+    left: 4vw;
+  }
+  .intro-disciplinas li {
+    border-left: 0.6em solid var(--mundo);
+    padding-left: 0.7em;
+    color: var(--mundo);
+    animation: intro-indicador 0.35s steps(2, jump-none) both;
+  }
+  .intro-disciplinas li:nth-child(1) { animation-delay: 1.5s; }
+  .intro-disciplinas li:nth-child(2) { animation-delay: 1.8s; }
+  .intro-disciplinas li:nth-child(3) { animation-delay: 2.1s; }
+  @keyframes intro-indicador {
+    from { opacity: 0.2; }
+  }
+  .intro-carga {
+    right: 4vw;
+    display: grid;
+    justify-items: end;
+    gap: 3px;
+  }
+  .intro-carga span {
+    width: 2.4rem;
+    height: 5px;
+    background: currentColor;
+    animation: intro-indicador 0.1s steps(1, jump-end) both;
+  }
+
+  /* El nombre espera a que termine la carga para mostrar sus fotos. */
+  body:has(.intro) .nombre {
+    animation-play-state: paused;
+  }
+}
+
+/* --- Pestañas y paneles recortados --------------------------------------- */
+
+.pestana {
+  background: #11353b;
+  color: #6cc3ce;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* Ranura arriba a la izquierda y esquina derecha cortada. */
+  clip-path: polygon(0 0, 12% 0, 12% 3px, 34% 3px, 34% 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+}
+/* En celular la letra se estrecha para que quepan todas. */
+@media (max-width: 40rem) {
+  .pestana {
+    font-stretch: 72%;
+  }
+}
+.pestana:hover {
+  background: #1b525b;
+  color: var(--mundo);
+}
+.pestana[data-activa="true"] {
+  background: var(--mundo);
+  color: var(--tinta);
+}
+.pestana:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -5px;
+}
+
+/* Borde inferior con muescas. Las muescas miden px: no se deforman. */
+.borde-panel {
+  clip-path: polygon(-2px -2px, calc(100% + 2px) -2px, calc(100% + 2px) calc(100% - 2px), 97% calc(100% - 2px), calc(97% - 8px) calc(100% - 10px), 82% calc(100% - 10px), calc(82% - 10px) 100%, 70% 100%, calc(70% - 20px) calc(100% - 20px), calc(46% + 10px) calc(100% - 20px), 46% calc(100% - 10px), calc(46% - 10px) calc(100% - 20px), -2px calc(100% - 20px));
+}
+
+/* --- Tarjetas de cada disciplina ----------------------------------------- */
+
+.reticula {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cpath d='M55 50v4m0 2v4M50 55h4m2 0h4' stroke='%23f42b55' stroke-opacity='.7'/%3E%3C/svg%3E");
+}
+/* Todo el estado de la tarjeta vive en variables: apagada es solo línea (las
+   caras se pintan del color del fondo para ocultar lo que queda detrás). */
+.tarjeta {
+  --acento: var(--magenta);
+  --fondo: #0c0c12;
+  --linea: var(--mundo);
+  --a: var(--fondo);
+  --b: var(--fondo);
+  --c: var(--fondo);
+  --g: var(--fondo);
+  --flecha: 0;
+  --forma: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% 84px, calc(100% - 10px) 98px, calc(100% - 10px) calc(100% - 98px), 100% calc(100% - 84px), 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 calc(100% - 84px), 10px calc(100% - 98px), 10px 98px, 0 84px, 0 20px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 2.4rem 1.7rem 2.1rem;
+  background: var(--mundo);
+  color: var(--linea);
+  clip-path: var(--forma);
+}
+.tarjeta[data-mundo="fotografia"] {
+  --acento: var(--amarillo);
+}
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: var(--fondo);
+  clip-path: var(--forma);
+}
+.tarjeta:is(:hover, :focus-visible, :active) {
+  --fondo: var(--mundo);
+  --linea: var(--tinta);
+  --a: var(--hueso);
+  --b: #9a9cb8;
+  --c: #2b2a45;
+  --g: var(--acento);
+  --flecha: 1;
+}
+/* Barra del marco: gruesa en las esquinas, con tres puntos al centro. */
+.tarjeta-barra {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14px;
+  background:
+    radial-gradient(circle, var(--fondo) 2.5px, transparent 3px) center / 12px 14px,
+    var(--linea);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 84% 100%, calc(84% - 9px) 4px, calc(50% + 28px) 4px, calc(50% + 18px) 14px, calc(50% - 18px) 14px, calc(50% - 28px) 4px, calc(16% + 9px) 4px, 16% 100%, 0 100%);
+}
+.tarjeta-barra::before,
+.tarjeta-barra::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(50% - 18px);
+  background: var(--linea);
+}
+.tarjeta-barra::after {
+  inset: 0 0 0 auto;
+}
+.tarjeta-barra-abajo {
+  inset: auto 0 0;
+  transform: scaleY(-1);
+}
+.tarjeta-flecha {
+  opacity: var(--flecha);
+}
+
+.dibujo {
+  stroke: var(--linea);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.tono-a { fill: var(--a); }
+.tono-b { fill: var(--b); }
+.tono-c { fill: var(--c); }
+.tono-g { fill: var(--g); }
+.tono-n { fill: none; }
+
+/* --- Recorrido desplegable ------------------------------------------------ */
+
+.recorrido summary {
+  background: #11353b;
+  color: var(--amarillo);
+  list-style: none;
+}
+.recorrido summary::-webkit-details-marker {
+  display: none;
+}
+.recorrido summary:hover {
+  background: #1b525b;
+}
+.recorrido[open] summary {
+  background: var(--amarillo);
+  color: var(--tinta);
+}
+.recorrido summary:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -8px;
+}
+.recorrido[open] .recorrido-flecha {
+  rotate: 180deg;
+}
+
+/* --- Pixel-sort: las mismas barras para fotos y cambio de página --------- */
+
+@keyframes barras-entran {
+  0% {
+    clip-path: polygon(0% -1%, 0% 0%, 6.25% 0%, 6.25% 0%, 12.5% 0%, 12.5% 0%, 18.75% 0%, 18.75% 0%, 25% 0%, 25% 0%, 31.25% 0%, 31.25% 0%, 37.5% 0%, 37.5% 0%, 43.75% 0%, 43.75% 0%, 50% 0%, 50% 0%, 56.25% 0%, 56.25% 0%, 62.5% 0%, 62.5% 0%, 68.75% 0%, 68.75% 0%, 75% 0%, 75% 0%, 81.25% 0%, 81.25% 0%, 87.5% 0%, 87.5% 0%, 93.75% 0%, 93.75% 0%, 100% 0%, 100% -1%);
+  }
+  35% {
+    clip-path: polygon(0% -1%, 0% 19%, 6.25% 19%, 6.25% 44%, 12.5% 44%, 12.5% 5%, 18.75% 5%, 18.75% 32%, 25% 32%, 25% 53%, 31.25% 53%, 31.25% 14%, 37.5% 14%, 37.5% 36%, 43.75% 36%, 43.75% 0%, 50% 0%, 50% 26%, 56.25% 26%, 56.25% 47%, 62.5% 47%, 62.5% 9%, 68.75% 9%, 68.75% 39%, 75% 39%, 75% 20%, 81.25% 20%, 81.25% 50%, 87.5% 50%, 87.5% 2%, 93.75% 2%, 93.75% 29%, 100% 29%, 100% -1%);
+  }
+  65% {
+    clip-path: polygon(0% -1%, 0% 67%, 6.25% 67%, 6.25% 92%, 12.5% 92%, 12.5% 53%, 18.75% 53%, 18.75% 80%, 25% 80%, 25% 100%, 31.25% 100%, 31.25% 62%, 37.5% 62%, 37.5% 84%, 43.75% 84%, 43.75% 47%, 50% 47%, 50% 74%, 56.25% 74%, 56.25% 95%, 62.5% 95%, 62.5% 57%, 68.75% 57%, 68.75% 87%, 75% 87%, 75% 68%, 81.25% 68%, 81.25% 98%, 87.5% 98%, 87.5% 50%, 93.75% 50%, 93.75% 77%, 100% 77%, 100% -1%);
+  }
+  100% {
+    clip-path: polygon(0% -1%, 0% 100%, 6.25% 100%, 6.25% 100%, 12.5% 100%, 12.5% 100%, 18.75% 100%, 18.75% 100%, 25% 100%, 25% 100%, 31.25% 100%, 31.25% 100%, 37.5% 100%, 37.5% 100%, 43.75% 100%, 43.75% 100%, 50% 100%, 50% 100%, 56.25% 100%, 56.25% 100%, 62.5% 100%, 62.5% 100%, 68.75% 100%, 68.75% 100%, 75% 100%, 75% 100%, 81.25% 100%, 81.25% 100%, 87.5% 100%, 87.5% 100%, 93.75% 100%, 93.75% 100%, 100% 100%, 100% -1%);
+  }
+}
+@keyframes barras-salen {
+  0% {
+    clip-path: polygon(0% 101%, 0% 0%, 6.25% 0%, 6.25% 0%, 12.5% 0%, 12.5% 0%, 18.75% 0%, 18.75% 0%, 25% 0%, 25% 0%, 31.25% 0%, 31.25% 0%, 37.5% 0%, 37.5% 0%, 43.75% 0%, 43.75% 0%, 50% 0%, 50% 0%, 56.25% 0%, 56.25% 0%, 62.5% 0%, 62.5% 0%, 68.75% 0%, 68.75% 0%, 75% 0%, 75% 0%, 81.25% 0%, 81.25% 0%, 87.5% 0%, 87.5% 0%, 93.75% 0%, 93.75% 0%, 100% 0%, 100% 101%);
+  }
+  35% {
+    clip-path: polygon(0% 101%, 0% 19%, 6.25% 19%, 6.25% 44%, 12.5% 44%, 12.5% 5%, 18.75% 5%, 18.75% 32%, 25% 32%, 25% 53%, 31.25% 53%, 31.25% 14%, 37.5% 14%, 37.5% 36%, 43.75% 36%, 43.75% 0%, 50% 0%, 50% 26%, 56.25% 26%, 56.25% 47%, 62.5% 47%, 62.5% 9%, 68.75% 9%, 68.75% 39%, 75% 39%, 75% 20%, 81.25% 20%, 81.25% 50%, 87.5% 50%, 87.5% 2%, 93.75% 2%, 93.75% 29%, 100% 29%, 100% 101%);
+  }
+  65% {
+    clip-path: polygon(0% 101%, 0% 67%, 6.25% 67%, 6.25% 92%, 12.5% 92%, 12.5% 53%, 18.75% 53%, 18.75% 80%, 25% 80%, 25% 100%, 31.25% 100%, 31.25% 62%, 37.5% 62%, 37.5% 84%, 43.75% 84%, 43.75% 47%, 50% 47%, 50% 74%, 56.25% 74%, 56.25% 95%, 62.5% 95%, 62.5% 57%, 68.75% 57%, 68.75% 87%, 75% 87%, 75% 68%, 81.25% 68%, 81.25% 98%, 87.5% 98%, 87.5% 50%, 93.75% 50%, 93.75% 77%, 100% 77%, 100% 101%);
+  }
+  100% {
+    clip-path: polygon(0% 101%, 0% 100%, 6.25% 100%, 6.25% 100%, 12.5% 100%, 12.5% 100%, 18.75% 100%, 18.75% 100%, 25% 100%, 25% 100%, 31.25% 100%, 31.25% 100%, 37.5% 100%, 37.5% 100%, 43.75% 100%, 43.75% 100%, 50% 100%, 50% 100%, 56.25% 100%, 56.25% 100%, 62.5% 100%, 62.5% 100%, 68.75% 100%, 68.75% 100%, 75% 100%, 75% 100%, 81.25% 100%, 81.25% 100%, 87.5% 100%, 87.5% 100%, 93.75% 100%, 93.75% 100%, 100% 100%, 100% 101%);
+  }
+}
+
+@keyframes tarjeta-encendida {
+  from,
   to {
-    transform: scale(1.06);
+    --fondo: var(--mundo);
+    --linea: var(--tinta);
+    --a: var(--hueso);
+    --b: #9a9cb8;
+    --c: #2b2a45;
+    --g: var(--acento);
+    --flecha: 1;
   }
 }
 
-@theme {
-  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-fade-in: fade-in 0.3s ease-out;
-  --animate-drift: drift 22s ease-in-out infinite alternate;
+/* Franja magenta que cruza la foto al pasar el cursor. */
+.franja::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--magenta);
+  clip-path: inset(50% 0);
+  pointer-events: none;
 }
+@keyframes franja {
+  0% {
+    clip-path: polygon(0 20%, 12% 20%, 12% 28%, 30% 28%, 30% 17%, 55% 17%, 55% 25%, 78% 25%, 78% 19%, 100% 19%, 100% 46%, 81% 46%, 81% 58%, 60% 58%, 60% 41%, 37% 41%, 37% 53%, 15% 53%, 15% 44%, 0 44%);
+  }
+  50% {
+    clip-path: polygon(0 48%, 12% 48%, 12% 39%, 30% 39%, 30% 52%, 55% 52%, 55% 44%, 78% 44%, 78% 55%, 100% 55%, 100% 71%, 81% 71%, 81% 64%, 60% 64%, 60% 83%, 37% 83%, 37% 68%, 15% 68%, 15% 77%, 0 77%);
+  }
+  99% {
+    clip-path: polygon(0 84%, 12% 84%, 12% 90%, 30% 90%, 30% 81%, 55% 81%, 55% 88%, 78% 88%, 78% 83%, 100% 83%, 100% 92%, 81% 92%, 81% 97%, 60% 97%, 60% 91%, 37% 91%, 37% 99%, 15% 99%, 15% 93%, 0 93%);
+  }
+  100% {
+    clip-path: inset(50% 0);
+  }
+}
+
+/* --- Movimiento ----------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 
-  dialog[open]::backdrop {
-    animation: fade-in 0.3s ease-out;
+  /* Corre una vez y se detiene; al pasar el cursor vuelve a correr. */
+  .nombre {
+    animation: cortes 2.6s steps(6, jump-none) both;
+  }
+  body:not(:has(.intro)) .nombre:hover {
+    animation-name: cortes-otra-vez;
   }
 
-  /* Aparece al entrar en pantalla. Solo CSS: navegadores sin
-     animation-timeline (p. ej. Firefox) lo muestran sin animar. */
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
+  /* Navegadores sin ::details-content lo abren de golpe. */
+  .recorrido {
+    interpolate-size: allow-keywords;
+  }
+  .recorrido::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      content-visibility 0.45s allow-discrete;
+  }
+  .recorrido[open]::details-content {
+    height: auto;
+  }
+  .recorrido-flecha {
+    transition: rotate 0.3s;
+  }
+
+  .tarjeta::before,
+  .tarjeta-barra,
+  .tarjeta-flecha,
+  .dibujo path {
+    transition:
+      background-color 0.25s,
+      fill 0.35s,
+      stroke 0.25s,
+      opacity 0.25s;
+  }
+
+  /* Sin cursor (celular) se enciende la tarjeta que pasa por el centro. */
+  @media (hover: none) {
+    @supports (animation-timeline: view()) {
+      .tarjeta {
+        animation: tarjeta-encendida linear;
+        animation-timeline: view();
+        animation-range: cover 36% cover 64%;
+      }
     }
+  }
+
+  .franja:is(:hover, :focus-visible)::after {
+    animation: franja 0.42s steps(1) both;
+  }
+
+  /* Navegadores sin animation-timeline muestran las fotos sin animar. */
+  @supports (animation-timeline: view()) {
+    .aparece {
+      animation: barras-entran linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+
+  /* Cambio de página: la vieja se va primero y deja ver el magenta. */
+  ::view-transition {
+    background: var(--magenta);
+  }
+  ::view-transition-old(root) {
+    animation: barras-salen 0.55s cubic-bezier(0.5, 0, 0.3, 1) both;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: barras-entran 0.55s 0.14s cubic-bezier(0.5, 0, 0.3, 1) both;
+    mix-blend-mode: normal;
   }
 }

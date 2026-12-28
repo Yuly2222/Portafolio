@@ -5,42 +5,36 @@ import Image from "next/image";
 import type { Photo } from "@/lib/photos";
 import Lightbox from "@/components/Lightbox";
 
-export default function PhotoGrid({
-  photos,
-  emptyHint,
-}: {
-  photos: Photo[];
-  emptyHint: string;
-}) {
+/** Filas justificadas: cada foto conserva su encuadre original. */
+export default function PhotoGrid({ photos }: { photos: Photo[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  if (photos.length === 0) {
-    return (
-      <div className="mx-6 rounded border border-dashed border-white/15 px-6 py-16 text-center text-sm text-muted md:mx-10">
-        {emptyHint}
-      </div>
-    );
-  }
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-1 px-1 sm:grid-cols-3 lg:grid-cols-4">
-        {photos.map((photo, index) => (
-          <button
-            key={photo.src}
-            type="button"
-            onClick={() => setOpenIndex(index)}
-            className="reveal group relative aspect-[4/5] overflow-hidden bg-white/5"
-          >
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-          </button>
-        ))}
+      <div className="flex flex-wrap gap-1.5 px-1.5">
+        {photos.map((photo, index) => {
+          const ratio = photo.width / photo.height;
+          return (
+            <button
+              key={photo.src}
+              type="button"
+              onClick={() => setOpenIndex(index)}
+              style={{ flexGrow: ratio, flexBasis: `calc(${ratio} * var(--alto))` }}
+              className="franja aparece relative cursor-zoom-in overflow-hidden -outline-offset-4 [--alto:9rem] sm:[--alto:15rem] lg:[--alto:19rem]"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"
+                className="h-auto w-full"
+              />
+            </button>
+          );
+        })}
+        {/* Evita que la última fila se estire. */}
+        <span aria-hidden className="grow-[999]" />
       </div>
 
       <Lightbox

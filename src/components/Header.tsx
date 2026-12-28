@@ -1,72 +1,60 @@
 "use client";
 
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { categories, siteConfig } from "@/data/site";
+import { usePathname } from "next/navigation";
+import TransitionLink from "@/components/TransitionLink";
+import { useSeccionActiva } from "@/components/useSeccionActiva";
+import { disciplinas } from "@/data/site";
+
+const tabClass = "pestana flex h-11 items-center px-1.5 sm:px-6";
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const enContacto = useSeccionActiva("contacto") === "contacto";
+  const pagina = disciplinas.find(({ slug }) => pathname === `/${slug}`)?.slug;
+  const activa = enContacto ? "contacto" : pagina;
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 flex items-center justify-between px-6 py-4 md:px-10 bg-background/80 backdrop-blur-sm">
-      <a href="#top" className="font-display text-sm tracking-widest uppercase">
-        {siteConfig.name}
-      </a>
+    <header
+      data-mundo={activa}
+      className="fixed inset-x-0 top-0 z-40 flex h-14 items-end justify-between bg-tinta pl-3 text-[0.8rem] font-semibold text-hueso sm:text-sm md:pl-8"
+    >
+      <TransitionLink
+        href="/"
+        className="flex h-11 items-center font-extrabold -outline-offset-4 hover:text-amarillo"
+      >
+        Yuly<span className="hidden sm:inline">&nbsp;Dayana</span>
+        <span className="sr-only">, inicio</span>
+      </TransitionLink>
 
-      <nav className="hidden md:flex items-center gap-8 text-sm uppercase tracking-wide text-muted">
-        {categories.map((category) => (
-          <a
-            key={category.slug}
-            href={`#${category.slug}`}
-            className="hover:text-foreground transition-colors"
+      <nav aria-label="Principal" className="flex gap-1 pr-2 sm:gap-2 md:pr-8">
+        {disciplinas.map(({ slug, label }) => (
+          <TransitionLink
+            key={slug}
+            href={`/${slug}`}
+            data-mundo={slug}
+            data-activa={activa === slug}
+            aria-current={pagina === slug ? "page" : undefined}
+            className={tabClass}
           >
-            {category.label}
-          </a>
+            {label}
+          </TransitionLink>
         ))}
-        <a href="#recorrido" className="hover:text-foreground transition-colors">
-          Recorrido
-        </a>
-        <a href="#contacto" className="hover:text-foreground transition-colors">
+        <a
+          href="#contacto"
+          data-mundo="contacto"
+          data-activa={enContacto}
+          className={tabClass}
+        >
           Contacto
         </a>
       </nav>
 
-      <button
-        type="button"
-        aria-label={open ? "Cerrar menú" : "Abrir menú"}
-        onClick={() => setOpen((v) => !v)}
-        className="md:hidden text-foreground"
-      >
-        {open ? <X size={24} /> : <Menu size={24} />}
-      </button>
-
-      {open && (
-        <nav className="absolute top-full inset-x-0 flex flex-col gap-1 bg-background px-6 py-4 md:hidden border-t border-white/10">
-          {categories.map((category) => (
-            <a
-              key={category.slug}
-              href={`#${category.slug}`}
-              onClick={() => setOpen(false)}
-              className="py-2 uppercase tracking-wide text-muted hover:text-foreground"
-            >
-              {category.label}
-            </a>
-          ))}
-          <a
-            href="#recorrido"
-            onClick={() => setOpen(false)}
-            className="py-2 uppercase tracking-wide text-muted hover:text-foreground"
-          >
-            Recorrido
-          </a>
-          <a
-            href="#contacto"
-            onClick={() => setOpen(false)}
-            className="py-2 uppercase tracking-wide text-muted hover:text-foreground"
-          >
-            Contacto
-          </a>
-        </nav>
+      {/* Panel al que se une la pestaña seleccionada. */}
+      {activa && (
+        <span
+          aria-hidden
+          className="borde-panel pointer-events-none absolute inset-x-0 top-full -mt-px h-7 bg-mundo"
+        />
       )}
     </header>
   );
