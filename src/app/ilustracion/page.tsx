@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import DrawPad from "@/components/DrawPad";
 import Obras from "@/components/Obras";
 import PageTitle from "@/components/PageTitle";
 import Shards from "@/components/Shards";
@@ -30,11 +29,6 @@ export default async function Reconocimientos() {
         </h2>
         <Obras obras={conFoto} />
       </section>
-      <Shards de="var(--tinta)" a="var(--cian)" />
-      <div className="bg-cian py-10 text-tinta">
-        <DrawPad />
-      </div>
-      <Shards de="var(--cian)" a="var(--tinta)" />
     </div>
   );
 }

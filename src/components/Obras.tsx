@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Dibujo from "@/components/Dibujo";
+import FilaCurva from "@/components/FilaCurva";
 import Foto from "@/components/Foto";
 import Lightbox from "@/components/Lightbox";
 import Tarjeta from "@/components/Tarjeta";
@@ -15,7 +16,7 @@ export default function Obras({ obras }: { obras: (Obra & { foto?: Photo })[] })
 
   return (
     <>
-      <div className="fila-tarjetas grid snap-x scroll-px-4 auto-cols-[17rem] grid-flow-col gap-4 overflow-x-auto px-4 pb-4 md:scroll-px-8 md:px-8">
+      <FilaCurva>
         {obras.map(({ titulo, year, detalle, foto, foco, entera }) => (
           <Tarjeta
             key={titulo}
@@ -32,7 +33,7 @@ export default function Obras({ obras }: { obras: (Obra & { foto?: Photo })[] })
                   src={foto.src}
                   alt={foto.alt}
                   fill
-                  sizes="(min-width: 768px) 20rem, 60vw"
+                  sizes="(min-width: 1024px) 29vw, 20rem"
                   className={entera ? "object-contain" : "object-cover"}
                   style={{ objectPosition: foco }}
                 />
@@ -42,7 +43,7 @@ export default function Obras({ obras }: { obras: (Obra & { foto?: Photo })[] })
             )}
           </Tarjeta>
         ))}
-      </div>
+      </FilaCurva>
       <Lightbox
         photos={fotos}
         index={abierta}

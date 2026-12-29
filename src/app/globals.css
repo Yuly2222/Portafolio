@@ -106,6 +106,64 @@ dialog::backdrop {
   }
 }
 
+/* Zigzags: solo existen si el sistema permite movimiento. */
+.rayo,
+.destello {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Caen todos juntos al abrir; como cada uno tarda distinto en repetirse,
+     después van cayendo por separado. */
+  .rayo {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--rojo);
+    stroke-miterlimit: 12;
+    animation: rayo-cae 9s linear infinite both;
+  }
+  /* Baja de golpe, se queda un instante y se apaga. */
+  @keyframes rayo-cae {
+    0% { clip-path: inset(0 0 100%); }
+    4%, 100% { clip-path: inset(0); }
+    0%, 9% { opacity: 1; }
+    15%, 100% { opacity: 0; }
+  }
+  /* Un solo destello por ciclo: varios seguidos pueden provocar crisis. */
+  .destello {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--rojo), transparent);
+    animation: destello 11s linear infinite both;
+  }
+  @keyframes destello {
+    0%, 1.5% { opacity: 0; }
+    2.5% { opacity: 0.6; }
+    8%, 100% { opacity: 0; }
+  }
+  .esquirlas {
+    animation: esquirlas-caen 0.45s cubic-bezier(0.6, 0, 0.9, 0.6) both;
+  }
+  @keyframes esquirlas-caen {
+    from { clip-path: inset(0 0 100%); }
+    to { clip-path: inset(0); }
+  }
+  .portada-video {
+    animation: golpe 0.7s 0.25s cubic-bezier(0.1, 0.8, 0.2, 1) backwards;
+  }
+  @keyframes golpe {
+    from { transform: scale(1.08) translateY(1.5%); }
+  }
+  /* Esperan a que termine la animación de carga. */
+  body:has(.intro) :is(.rayo, .destello, .esquirlas, .portada-video) {
+    animation-play-state: paused;
+  }
+}
+
 .rayas {
   background: linear-gradient(90deg, var(--amarillo), var(--rojo));
   /* Rayas que se van engrosando hasta unirse con la etiqueta. */
@@ -122,24 +180,16 @@ dialog::backdrop {
   transform: skewX(-12deg);
 }
 
-/* --- Título partido entre dos fondos ------------------------------------- */
+/* --- Título de cada sección ---------------------------------------------- */
 
-.partido {
-  background: linear-gradient(var(--tinta) 50%, var(--mundo) 50%);
-}
-.partido h1 {
+.titulo h1 {
   /* --em: ancho de la palabra en em, para que llene la pantalla */
   font-size: calc(94vw / var(--em));
   line-height: 1;
   padding-block: 0.08em;
   white-space: nowrap;
   text-align: center;
-  background:
-    linear-gradient(var(--tinta), var(--tinta)) bottom / 100% 50% no-repeat,
-    var(--lamina) top / 100% 60% no-repeat;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: var(--tinta);
 }
 
 /* --- Animación de carga --------------------------------------------------- */
@@ -399,6 +449,21 @@ dialog::backdrop {
   opacity: var(--flecha);
 }
 
+/* Tarjetas en curva (FilaCurva): todas en la misma celda; el giro las reparte. */
+.fila-tarjetas[data-curva] {
+  justify-content: center;
+  overflow: clip;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.fila-tarjetas[data-curva]:active {
+  cursor: grabbing;
+}
+.fila-tarjetas[data-curva] > * {
+  grid-area: 1 / 1;
+}
+
 .tarjeta-foto {
   outline: 2px solid var(--linea);
 }
@@ -553,6 +618,12 @@ dialog::backdrop {
       /* En la fila de proyectos el recorrido es horizontal. */
       .fila-tarjetas .tarjeta {
         animation-timeline: view(inline);
+      }
+      .fila-tarjetas[data-curva] .tarjeta {
+        animation: none;
+      }
+      .fila-tarjetas[data-curva] .tarjeta[data-centro] {
+        animation: tarjeta-encendida 1s both;
       }
     }
   }

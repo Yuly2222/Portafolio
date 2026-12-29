@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Carrusel from "@/components/Carrusel";
 import PageTitle from "@/components/PageTitle";
-import PhotoGrid from "@/components/PhotoGrid";
 import SeriesNav from "@/components/SeriesNav";
 import Shards from "@/components/Shards";
 import { categories, disciplinas } from "@/data/site";
@@ -36,7 +36,7 @@ export default async function Fotografia() {
           <h2 className="ancha px-4 pb-6 text-[10vw] text-magenta md:px-8 md:pb-10 md:text-7xl">
             {label}
           </h2>
-          <PhotoGrid photos={photos} />
+          <Carrusel photos={photos} titulo={label} />
         </section>
       ))}
     </div>

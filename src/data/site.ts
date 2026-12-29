@@ -5,7 +5,7 @@
 
 export const siteConfig = {
   name: "Yuly Dayana Rodríguez Salcedo",
-  role: "Diseñadora HCI, fotógrafa e ilustradora",
+  role: "Diseñadora HCI,  Experiencias digitales",
   bio: "Soy apasionada por el diseño en la industria del entretenimiento, una pasión que me ha llevado a explorar la gestión cultural, la fotografía y las artes plásticas. Estas tres disciplinas complementan mi perfil como diseñadora de interacciones entre personas y computadores, permitiéndome crear experiencias digitales que fusionan arte, tecnología y creatividad para conectar con las personas.",
   availability:
     "Disponible para proyectos y colaboraciones en diseño de interacción, experiencias digitales, fotografía, diseño editorial e ilustración, con especial interés en la industria del entretenimiento.",

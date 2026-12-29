@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Dibujo from "@/components/Dibujo";
+import FilaCurva from "@/components/FilaCurva";
 import Foto from "@/components/Foto";
 import PageTitle from "@/components/PageTitle";
 import Shards from "@/components/Shards";
@@ -30,7 +31,7 @@ export default async function Diseno() {
         <h2 className="ancha px-4 pb-6 text-[10vw] text-amarillo md:px-8 md:pb-10 md:text-7xl">
           Proyectos
         </h2>
-        <div className="fila-tarjetas grid snap-x scroll-px-4 auto-cols-[17rem] grid-flow-col gap-4 overflow-x-auto px-4 pb-4 md:scroll-px-8 md:px-8">
+        <FilaCurva>
           {conPortada.map(({ slug, titulo, rol, year, portada }) => (
             <Tarjeta
               key={slug}
@@ -43,14 +44,14 @@ export default async function Diseno() {
             >
               {portada ? (
                 <span className="tarjeta-foto relative block aspect-[4/3]">
-                  <Foto src={portada.src} alt="" fill sizes="17rem" className="object-cover" />
+                  <Foto src={portada.src} alt="" fill sizes="(min-width: 1024px) 29vw, 20rem" className="object-cover" />
                 </span>
               ) : (
                 <Dibujo slug={disciplina.slug} />
               )}
             </Tarjeta>
           ))}
-        </div>
+        </FilaCurva>
       </section>
     </div>
   );

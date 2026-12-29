@@ -9,14 +9,11 @@ const ANCHO: Record<Disciplina["slug"], number> = {
 };
 
 export default function PageTitle({ disciplina }: { disciplina: Disciplina }) {
-  const style = {
-    "--em": ANCHO[disciplina.slug],
-    "--lamina": `url("/images/poster/${disciplina.slug}.webp")`,
-  } as CSSProperties;
+  const style = { "--em": ANCHO[disciplina.slug] } as CSSProperties;
 
   return (
     <div className="bg-mundo pt-14">
-      <div className="partido overflow-hidden border-t-[1.75rem] border-tinta" style={style}>
+      <div className="titulo overflow-hidden border-t-[1.75rem] border-tinta" style={style}>
         <h1 className="estrecha">{disciplina.label}</h1>
       </div>
       <p className="bg-mundo px-4 pb-16 pt-6 text-2xl font-semibold leading-snug text-tinta md:px-8 md:pb-24 md:text-4xl">

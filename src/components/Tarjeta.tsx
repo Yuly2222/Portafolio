@@ -32,7 +32,7 @@ export default function Tarjeta({
       <span aria-hidden className="tarjeta-barra" />
       {/* 7.2: ancho en em de «Reconocimientos», para que quepa junto a la flecha. */}
       <span className="@container flex items-start justify-between gap-4">
-        <span className={`estrecha ${chica ? "text-3xl" : "text-[min(3.75rem,(100cqi-3.25rem)/7.2)]"}`}>
+        <span className={`estrecha ${chica ? "text-3xl lg:text-[2.6rem]" : "text-[min(3.75rem,(100cqi-3.25rem)/7.2)]"}`}>
           {titulo}
         </span>
         {(href || onClick) && (
@@ -44,11 +44,11 @@ export default function Tarjeta({
           />
         )}
       </span>
-      <span className={`mt-3 block font-bold leading-snug ${chica ? "" : "lg:text-lg"}`}>
+      <span className={`mt-3 block font-bold leading-snug ${chica ? "lg:text-xl" : "lg:text-lg"}`}>
         {descripcion}
       </span>
       <span className="my-auto block py-4">{children}</span>
-      <span className="block font-bold">{pie}</span>
+      <span className={`block font-bold ${chica ? "lg:text-xl" : ""}`}>{pie}</span>
       <span aria-hidden className="tarjeta-barra tarjeta-barra-abajo" />
     </>
   );
