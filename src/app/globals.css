@@ -83,6 +83,7 @@ dialog::backdrop {
   /* Sube la ilustración para que el nombre no tape los ojos. */
   inset: -14% 0 14%;
   background: url("/video/ilustracion.webp") 50% 30% / cover;
+  opacity: 0.45;
   mask-image: linear-gradient(transparent, #000 22%, #000 70%, transparent);
 }
 .portada-video video {
@@ -145,10 +146,10 @@ dialog::backdrop {
     2.5% { opacity: 0.6; }
     8%, 100% { opacity: 0; }
   }
-  .esquirlas {
-    animation: esquirlas-caen 0.45s cubic-bezier(0.6, 0, 0.9, 0.6) both;
+  .lineas-finas {
+    animation: lineas-caen 0.45s cubic-bezier(0.6, 0, 0.9, 0.6) both;
   }
-  @keyframes esquirlas-caen {
+  @keyframes lineas-caen {
     from { clip-path: inset(0 0 100%); }
     to { clip-path: inset(0); }
   }
@@ -159,7 +160,7 @@ dialog::backdrop {
     from { transform: scale(1.08) translateY(1.5%); }
   }
   /* Esperan a que termine la animación de carga. */
-  body:has(.intro) :is(.rayo, .destello, .esquirlas, .portada-video) {
+  body:has(.intro) :is(.rayo, .destello, .lineas-finas, .portada-video) {
     animation-play-state: paused;
   }
 }

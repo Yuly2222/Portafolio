@@ -4,7 +4,7 @@ import HeroShards from "@/components/HeroShards";
 import Shards from "@/components/Shards";
 import Tarjeta from "@/components/Tarjeta";
 import TimelineSection from "@/components/TimelineSection";
-import { categories, disciplinas, obras, proyectos, siteConfig } from "@/data/site";
+import { categories, cifras, disciplinas, obras, proyectos, siteConfig } from "@/data/site";
 import { getPhotos } from "@/lib/photos";
 
 export default async function Home() {
@@ -47,7 +47,7 @@ export default async function Home() {
           </p>
         </div>
         <p className="relative mt-4 self-end text-xl font-bold md:text-3xl">
-          Fotógrafa e ilustradora
+          Experiencias digitales
         </p>
       </section>
 
@@ -71,6 +71,14 @@ export default async function Home() {
           <p className="mt-6 max-w-[52ch] text-lg font-medium leading-relaxed md:text-xl">
             {siteConfig.bio}
           </p>
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 md:mt-10 xl:grid-cols-4">
+            {cifras.map(({ numero, texto }) => (
+              <div key={texto} className="flex flex-col-reverse justify-end border-t-4 border-tinta pt-3">
+                <dt className="mt-1 font-bold leading-tight md:text-lg">{texto}</dt>
+                <dd className="estrecha text-7xl md:text-8xl">{numero}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
       <Shards de="var(--amarillo)" a="var(--tinta)" />

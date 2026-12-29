@@ -11,7 +11,7 @@ export const siteConfig = {
     "Disponible para proyectos y colaboraciones en diseño de interacción, experiencias digitales, fotografía, diseño editorial e ilustración, con especial interés en la industria del entretenimiento.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "yuly.rodriguez@corporacioncotambora.onmicrosoft.com",
   instagramUrl:
-    process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://instagram.com/cotambora",
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://www.instagram.com/22yuly_22",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;
@@ -306,4 +306,16 @@ export const timeline: TimelineEntry[] = [
     title: "Festival Luna Roja Colegio Jose Joaquin Casas — Cotaverso Teatro",
     description: "Participación como logística y fotógrafa",
   },
+];
+
+/** Cifras de la presentación en la portada. Las tres calculadas se actualizan solas. */
+export const cifras = [
+  { numero: obras.length, texto: "Reconocimientos a nivel nacional" },
+  {
+    numero: timeline.filter(({ description }) => description.startsWith("Participación")).length,
+    texto: "Participaciones culturales",
+  },
+  // Cota se cuenta en copla, Antología poética, Antología Narrativa y XI Festival Matices de Cota.
+  { numero: 4, texto: "Participacion en libros" },
+  { numero: new Set(timeline.map(({ year }) => year)).size, texto: "años de recorrido" },
 ];
