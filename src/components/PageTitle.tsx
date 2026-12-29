@@ -5,7 +5,7 @@ import type { Disciplina } from "@/data/site";
 const ANCHO: Record<Disciplina["slug"], number> = {
   diseno: 2.75,
   fotografia: 4.62,
-  ilustracion: 4.92,
+  ilustracion: 7.18,
 };
 
 export default function PageTitle({ disciplina }: { disciplina: Disciplina }) {

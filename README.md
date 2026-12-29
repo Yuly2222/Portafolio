@@ -7,7 +7,7 @@ Diseño HCI, fotografía e ilustración. [Next.js](https://nextjs.org) (App Rout
 | `/` | Todos | Portada, accesos, biografía, recorrido |
 | `/diseno` | Amarillo | Proyectos de diseño |
 | `/fotografia` | Magenta | Retratos, Festivales, Urbano |
-| `/ilustracion` | Cian | Ilustraciones, obras y lienzo para dibujar |
+| `/ilustracion` | Cian | Reconocimientos en tarjetas (lista `obras` de `src/data/site.ts`) y lienzo para dibujar |
 
 ## Agregar contenido
 

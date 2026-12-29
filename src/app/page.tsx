@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Foto from "@/components/Foto";
 import Dibujo from "@/components/Dibujo";
 import HeroShards from "@/components/HeroShards";
 import Shards from "@/components/Shards";
@@ -13,13 +13,11 @@ export default async function Home() {
   const fotos = (
     await Promise.all(categories.map(({ slug, label }) => getPhotos(slug, label)))
   ).flat().length;
-  const ilustraciones =
-    obras.length + (await getPhotos("ilustracion", "Ilustración")).length;
   const contar = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
   const totales = {
     diseno: contar(proyectos.length, "proyecto", "proyectos"),
     fotografia: contar(fotos, "foto", "fotos"),
-    ilustracion: contar(ilustraciones, "obra", "obras"),
+    ilustracion: contar(obras.length, "reconocimiento", "reconocimientos"),
   };
 
   return (
@@ -27,13 +25,15 @@ export default async function Home() {
       <section className="portada relative flex min-h-[88svh] flex-col justify-end overflow-hidden px-[3vw] pb-16 pt-24 md:min-h-svh md:pb-20">
         <div aria-hidden className="portada-video">
           <video
-            src="/video/portada.mp4"
             autoPlay
             muted
             loop
             playsInline
             className="motion-reduce:hidden"
-          />
+          >
+            <source src="/video/ilustracion-movil.mp4" media="(max-width: 48rem)" />
+            <source src="/video/ilustracion.mp4" />
+          </video>
         </div>
         <HeroShards />
         <h1 aria-label={siteConfig.name} className="nombre estrecha relative w-fit">
@@ -54,8 +54,8 @@ export default async function Home() {
       <Shards de="var(--tinta)" a="var(--amarillo)" acento="var(--cian)" />
       <section className="grid items-center gap-10 bg-amarillo px-4 py-12 text-tinta md:grid-cols-2 md:gap-16 md:px-8 md:py-20">
         {retrato && (
-          <div className="franja aparece relative aspect-[4/5] max-h-[80svh] w-full overflow-hidden">
-            <Image
+          <div className="relative aspect-[4/5] max-h-[80svh] w-full overflow-hidden">
+            <Foto
               src={retrato.src}
               alt={`Retrato de ${siteConfig.name}`}
               fill
@@ -76,7 +76,7 @@ export default async function Home() {
       <Shards de="var(--amarillo)" a="var(--tinta)" />
 
       <section className="reticula pb-10 pt-12 md:pb-16 md:pt-20">
-        <h2 className="ancha px-4 pb-6 whitespace-nowrap text-[7.3vw] md:px-8 md:pb-10 lg:text-7xl">Lo que ofrezco</h2>
+        <h2 className="ancha px-4 pb-6 whitespace-nowrap text-[7.3vw] md:px-8 md:pb-10 lg:text-7xl">Lo que hago</h2>
         <div className="grid gap-5 px-4 md:px-8 md:max-lg:snap-x md:max-lg:scroll-px-8 md:max-lg:auto-cols-[21rem] md:max-lg:grid-flow-col md:max-lg:overflow-x-auto md:max-lg:pb-4 lg:grid-cols-3">
           {disciplinas.map(({ slug, label, descripcion }) => (
             <Tarjeta

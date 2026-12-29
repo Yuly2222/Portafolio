@@ -7,7 +7,7 @@ export default function TimelineSection() {
   return (
     <details id="recorrido" className="recorrido my-10 scroll-mt-14 md:my-16">
       <summary className="borde-panel flex cursor-pointer items-center justify-between gap-4 px-4 pb-10 pt-6 md:px-8 md:pb-12 md:pt-8">
-        <h2 className="ancha text-[8.5vw] md:text-7xl">Recorrido</h2>
+        <h2 className="ancha text-[8.5vw] lg:text-7xl">Recorrido</h2>
         <span className="flex shrink-0 items-center gap-2 font-bold md:gap-4 md:text-2xl">
           <span className="max-sm:hidden">
             {years.at(-1)}–{years[0]}

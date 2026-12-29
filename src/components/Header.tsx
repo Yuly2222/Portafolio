@@ -5,7 +5,7 @@ import TransitionLink from "@/components/TransitionLink";
 import { useSeccionActiva } from "@/components/useSeccionActiva";
 import { disciplinas } from "@/data/site";
 
-const tabClass = "pestana flex h-11 items-center px-1.5 sm:px-6";
+const tabClass = "pestana flex h-11 items-center px-1 sm:px-3 lg:px-6";
 
 export default function Header() {
   const pathname = usePathname();
@@ -16,13 +16,13 @@ export default function Header() {
   return (
     <header
       data-mundo={activa}
-      className="fixed inset-x-0 top-0 z-40 flex h-14 items-end justify-between bg-tinta pl-3 text-[0.8rem] font-semibold text-hueso sm:text-sm md:pl-8"
+      className="fixed inset-x-0 top-0 z-40 flex h-14 items-end justify-between bg-tinta pl-3 text-[min(0.8rem,3.4vw)] font-semibold text-hueso sm:text-sm md:pl-8"
     >
       <TransitionLink
         href="/"
-        className="flex h-11 items-center font-extrabold -outline-offset-4 hover:text-amarillo"
+        className="estrecha flex h-14 items-center text-[min(2rem,8vw)] text-amarillo -outline-offset-4 hover:text-hueso sm:text-[2.75rem]"
       >
-        Yuly<span className="hidden sm:inline">&nbsp;Dayana</span>
+        Yuly<span className="hidden lg:inline">&nbsp;Dayana</span>
         <span className="sr-only">, inicio</span>
       </TransitionLink>
 

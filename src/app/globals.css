@@ -80,9 +80,9 @@ dialog::backdrop {
 /* El fotograma fijo se ve mientras carga el video y con movimiento reducido. */
 .portada-video {
   position: absolute;
-  inset: 0;
-  opacity: 0.6;
-  background: url("/video/portada.webp") 50% 30% / cover;
+  /* Sube la ilustración para que el nombre no tape los ojos. */
+  inset: -14% 0 14%;
+  background: url("/video/ilustracion.webp") 50% 30% / cover;
   mask-image: linear-gradient(transparent, #000 22%, #000 70%, transparent);
 }
 .portada-video video {
@@ -91,51 +91,18 @@ dialog::backdrop {
   object-fit: cover;
   object-position: 50% 30%;
 }
-/* Amarillo macizo; debajo quedan las fotos, que solo se ven durante `cortes`. */
 .nombre {
   font-size: 31.8vw;
   line-height: 0.8;
   padding: 0.03em 0.03em 0.03em 0.02em;
-  background:
-    linear-gradient(var(--amarillo), var(--amarillo)) 0 0 / 100% 100% no-repeat,
-    url("/images/poster/portada.webp") 0 0 / 100% 600%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  /* Las letras invierten los colores de lo que tienen detrás. */
+  color: #fff;
+  mix-blend-mode: difference;
 }
 @media (min-width: 48rem) {
   .nombre {
     font-size: 19vw;
     white-space: nowrap;
-  }
-}
-/* Dos nombres para lo mismo: así el hover vuelve a lanzar la animación. */
-@keyframes cortes {
-  0% {
-    background-size: 0 100%, 100% 600%;
-    background-position: 0 0, 0 0;
-  }
-  99.9% {
-    background-size: 0 100%, 100% 600%;
-    background-position: 0 0, 0 100%;
-  }
-  100% {
-    background-size: 100% 100%, 100% 600%;
-    background-position: 0 0, 0 100%;
-  }
-}
-@keyframes cortes-otra-vez {
-  0% {
-    background-size: 0 100%, 100% 600%;
-    background-position: 0 0, 0 0;
-  }
-  99.9% {
-    background-size: 0 100%, 100% 600%;
-    background-position: 0 0, 0 100%;
-  }
-  100% {
-    background-size: 100% 100%, 100% 600%;
-    background-position: 0 0, 0 100%;
   }
 }
 
@@ -321,11 +288,6 @@ dialog::backdrop {
     background: currentColor;
     animation: intro-indicador 0.1s steps(1, jump-end) both;
   }
-
-  /* El nombre espera a que termine la carga para mostrar sus fotos. */
-  body:has(.intro) .nombre {
-    animation-play-state: paused;
-  }
 }
 
 /* --- Pestañas y paneles recortados --------------------------------------- */
@@ -341,7 +303,7 @@ dialog::backdrop {
 /* En celular la letra se estrecha para que quepan todas. */
 @media (max-width: 40rem) {
   .pestana {
-    font-stretch: 72%;
+    font-stretch: 62%;
   }
 }
 .pestana:hover {
@@ -378,8 +340,6 @@ dialog::backdrop {
   --c: var(--fondo);
   --g: var(--fondo);
   --flecha: 0;
-  --gris: 1;
-  --papel: var(--mundo);
   --forma: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% 84px, calc(100% - 10px) 98px, calc(100% - 10px) calc(100% - 98px), 100% calc(100% - 84px), 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 calc(100% - 84px), 10px calc(100% - 98px), 10px 98px, 0 84px, 0 20px);
   position: relative;
   isolation: isolate;
@@ -409,8 +369,6 @@ dialog::backdrop {
   --c: #2b2a45;
   --g: var(--acento);
   --flecha: 1;
-  --gris: 0;
-  --papel: #fff;
 }
 /* Barra del marco: gruesa en las esquinas, con tres puntos al centro. */
 .tarjeta-barra {
@@ -441,15 +399,8 @@ dialog::backdrop {
   opacity: var(--flecha);
 }
 
-/* Foto de proyecto: a una tinta en reposo, a todo color al activarse. */
 .tarjeta-foto {
-  isolation: isolate;
-  background: var(--papel);
   outline: 2px solid var(--linea);
-}
-.tarjeta-foto img {
-  mix-blend-mode: multiply;
-  filter: grayscale(var(--gris));
 }
 
 .dibujo {
@@ -511,7 +462,7 @@ dialog::backdrop {
   rotate: 180deg;
 }
 
-/* --- Pixel-sort: las mismas barras para fotos y cambio de página --------- */
+/* --- Pixel-sort: barras del cambio de página ---------------------------- */
 
 @keyframes barras-entran {
   0% {
@@ -552,32 +503,6 @@ dialog::backdrop {
     --c: #2b2a45;
     --g: var(--acento);
     --flecha: 1;
-    --gris: 0;
-    --papel: #fff;
-  }
-}
-
-/* Franja magenta que cruza la foto al pasar el cursor. */
-.franja::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--magenta);
-  clip-path: inset(50% 0);
-  pointer-events: none;
-}
-@keyframes franja {
-  0% {
-    clip-path: polygon(0 20%, 12% 20%, 12% 28%, 30% 28%, 30% 17%, 55% 17%, 55% 25%, 78% 25%, 78% 19%, 100% 19%, 100% 46%, 81% 46%, 81% 58%, 60% 58%, 60% 41%, 37% 41%, 37% 53%, 15% 53%, 15% 44%, 0 44%);
-  }
-  50% {
-    clip-path: polygon(0 48%, 12% 48%, 12% 39%, 30% 39%, 30% 52%, 55% 52%, 55% 44%, 78% 44%, 78% 55%, 100% 55%, 100% 71%, 81% 71%, 81% 64%, 60% 64%, 60% 83%, 37% 83%, 37% 68%, 15% 68%, 15% 77%, 0 77%);
-  }
-  99% {
-    clip-path: polygon(0 84%, 12% 84%, 12% 90%, 30% 90%, 30% 81%, 55% 81%, 55% 88%, 78% 88%, 78% 83%, 100% 83%, 100% 92%, 81% 92%, 81% 97%, 60% 97%, 60% 91%, 37% 91%, 37% 99%, 15% 99%, 15% 93%, 0 93%);
-  }
-  100% {
-    clip-path: inset(50% 0);
   }
 }
 
@@ -586,14 +511,6 @@ dialog::backdrop {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
-  }
-
-  /* Corre una vez y se detiene; al pasar el cursor vuelve a correr. */
-  .nombre {
-    animation: cortes 2.6s steps(6, jump-none) both;
-  }
-  body:not(:has(.intro)) .nombre:hover {
-    animation-name: cortes-otra-vez;
   }
 
   /* Navegadores sin ::details-content lo abren de golpe. */
@@ -637,19 +554,6 @@ dialog::backdrop {
       .fila-tarjetas .tarjeta {
         animation-timeline: view(inline);
       }
-    }
-  }
-
-  .franja:is(:hover, :focus-visible)::after {
-    animation: franja 0.42s steps(1) both;
-  }
-
-  /* Navegadores sin animation-timeline muestran las fotos sin animar. */
-  @supports (animation-timeline: view()) {
-    .aparece {
-      animation: barras-entran linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
     }
   }
 

@@ -7,7 +7,7 @@ const ficha = [
   ["Periodo", "Octubre y noviembre de 2026"],
   [
     "Equipo",
-    "Yuly Dayana Rodríguez Salcedo, Carmen Celeste Durán Báez, Juan David Borda Munévar y David Andrés Casas Vargas",
+    "Carmen Celeste Durán Báez, Juan David Borda Munévar, David Andrés Casas Vargas y Yuly Dayana Rodríguez Salcedo",
   ],
   ["Método", "Diseño centrado en las personas (HCD)"],
   ["Herramientas", "Figma, Figma AI, Processing, reacTIVision, TUIO y Claude"],
@@ -62,10 +62,6 @@ const etapas: [string, string, string, string[]][] = [
 
 const equipo = [
   [
-    "Yuly Dayana Rodríguez Salcedo",
-    "Organizó y siguió los tiempos del proyecto. Tuvo un aporte principal en las matrices de Pugh y en la presentación final, apoyó la construcción de la propuesta y de los prototipos, y redactó secciones de los entregables.",
-  ],
-  [
     "Carmen Celeste Durán Báez",
     "Coordinó el proyecto y el diseño de la aplicación. Diseñó la encuesta y las observaciones, tuvo un aporte principal en los prototipos de baja y alta fidelidad, revisó las matrices de Pugh, aportó de forma crítica al idear y elegir, y redactó secciones de los entregables.",
   ],
@@ -76,6 +72,10 @@ const equipo = [
   [
     "David Andrés Casas Vargas",
     "Aportó de forma crítica al idear y elegir, revisó con Juan David que las ideas pudieran convertirse en un prototipo funcional, dio retroalimentación sobre los prototipos y participó en la redacción de los entregables.",
+  ],
+  [
+    "Yuly Dayana Rodríguez Salcedo",
+    "Organizó y siguió los tiempos del proyecto. Tuvo un aporte principal en las matrices de Pugh y en la presentación final, apoyó la construcción de la propuesta y de los prototipos, y redactó secciones de los entregables.",
   ],
 ];
 
@@ -227,7 +227,7 @@ export default async function CasoHilo({ proyecto }: { proyecto: Proyecto }) {
           [
             "wireframe",
             "Seis pantallas dibujadas a mano con notas en rojo: tienda, detalle, pausa, mi clóset, segunda vida y mi impacto",
-            "Prototipo de baja fidelidad, dibujado a mano en tableta.",
+            "Prototipo de baja fidelidad, dibujado a mano en tableta por Carmen Celeste Durán Báez.",
           ],
         ])}
       </Seccion>

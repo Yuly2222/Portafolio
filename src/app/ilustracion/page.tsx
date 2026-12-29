@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import DevHint from "@/components/DevHint";
 import DrawPad from "@/components/DrawPad";
+import Obras from "@/components/Obras";
 import PageTitle from "@/components/PageTitle";
-import PhotoGrid from "@/components/PhotoGrid";
 import Shards from "@/components/Shards";
 import { disciplinas, obras } from "@/data/site";
 import { getPhotos } from "@/lib/photos";
@@ -14,32 +13,25 @@ export const metadata: Metadata = {
   description: disciplina.intro,
 };
 
-export default async function Ilustracion() {
+export default async function Reconocimientos() {
   const imagenes = await getPhotos("ilustracion", disciplina.label);
+  const conFoto = [...obras].sort((a, b) => b.year - a.year).map((obra) => {
+    const foto = imagenes.find(({ src }) => src.endsWith(`/${obra.imagen}`));
+    return { ...obra, foto: foto && { ...foto, alt: obra.alt ?? obra.titulo } };
+  });
 
   return (
     <div data-mundo={disciplina.slug}>
       <PageTitle disciplina={disciplina} />
-      <div className="flow-root bg-cian pb-10 text-tinta">
-        {imagenes.length > 0 ? (
-          <PhotoGrid photos={imagenes} />
-        ) : (
-          <DevHint>Agrega tus ilustraciones en public/images/ilustracion/</DevHint>
-        )}
-
-        {obras.map((obra) => (
-          <article
-            key={obra.titulo}
-            className="mx-4 my-12 grid gap-4 border-t-4 border-tinta pt-6 md:mx-8 md:grid-cols-[1fr_auto]"
-          >
-            <div>
-              <h2 className="estrecha text-[13vw] md:text-[8vw]">{obra.titulo}</h2>
-              <p className="mt-4 max-w-[40ch] text-xl font-semibold">{obra.detalle}</p>
-            </div>
-            <p className="font-bold md:text-lg">{obra.year}</p>
-          </article>
-        ))}
-
+      <Shards de="var(--cian)" a="var(--tinta)" />
+      <section className="reticula pb-16 pt-10 md:pb-24 md:pt-16">
+        <h2 className="ancha px-4 pb-6 text-[10vw] text-cian md:px-8 md:pb-10 md:text-7xl">
+          {obras[0].year}–{obras[obras.length - 1].year}
+        </h2>
+        <Obras obras={conFoto} />
+      </section>
+      <Shards de="var(--tinta)" a="var(--cian)" />
+      <div className="bg-cian py-10 text-tinta">
         <DrawPad />
       </div>
       <Shards de="var(--cian)" a="var(--tinta)" />

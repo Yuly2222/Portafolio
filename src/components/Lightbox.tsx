@@ -24,7 +24,7 @@ export default function Lightbox({
     if (!dialog) return;
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
-  }, [open]);
+  }, [open, index]);
 
   useEffect(() => {
     if (!open) return;
@@ -44,7 +44,10 @@ export default function Lightbox({
   return (
     <dialog
       ref={dialogRef}
-      onClose={onClose}
+      // El aviso puede llegar tarde, cuando ya se abrió otra foto.
+      onClose={() => {
+        if (!dialogRef.current?.open) onClose();
+      }}
       className="m-auto max-h-dvh max-w-none bg-transparent p-0 text-hueso open:flex"
     >
       {photo && (

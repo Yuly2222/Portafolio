@@ -6,9 +6,9 @@
 export const siteConfig = {
   name: "Yuly Dayana Rodríguez Salcedo",
   role: "Diseñadora HCI, fotógrafa e ilustradora",
-  bio: "Diseño interacciones entre personas y computadores. También soy gestora cultural, y la fotografía y las artes plásticas me enseñaron a mirar antes de proponer: esa disciplina la llevo a cada pantalla, cada foto y cada trazo.",
+  bio: "Soy apasionada por el diseño en la industria del entretenimiento, una pasión que me ha llevado a explorar la gestión cultural, la fotografía y las artes plásticas. Estas tres disciplinas complementan mi perfil como diseñadora de interacciones entre personas y computadores, permitiéndome crear experiencias digitales que fusionan arte, tecnología y creatividad para conectar con las personas.",
   availability:
-    "Disponible para proyectos de diseño de interacción, sesiones de foto, encargos editoriales e ilustración.",
+    "Disponible para proyectos y colaboraciones en diseño de interacción, experiencias digitales, fotografía, diseño editorial e ilustración, con especial interés en la industria del entretenimiento.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "yuly.rodriguez@corporacioncotambora.onmicrosoft.com",
   instagramUrl:
     process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://instagram.com/cotambora",
@@ -34,9 +34,9 @@ export const disciplinas = [
   },
   {
     slug: "ilustracion",
-    label: "Ilustración",
-    descripcion: "Muralismo y artes plásticas",
-    intro: "Lo que hago a mano, del papel al muro.",
+    label: "Reconocimientos",
+    descripcion: "Ilustración, artes plásticas y muralismo",
+    intro: "Premios, menciones y participaciones por lo que hago a mano, del papel al muro.",
   },
 ] as const;
 
@@ -84,12 +84,101 @@ export const proyectos: Proyecto[] = [
   },
 ];
 
-/** Obras de ilustración que se listan con texto. Las imágenes van en public/images/ilustracion/. */
-export const obras = [
+export type Obra = {
+  titulo: string;
+  year: number;
+  detalle: string;
+  /** Archivo en public/images/ilustracion/. Sin él, la tarjeta lleva un dibujo. */
+  imagen?: string;
+  /** Descripción de la imagen para quien no la ve. */
+  alt?: string;
+  /** Parte de la imagen que se ve en la tarjeta (object-position, en %). */
+  foco?: string;
+  /** Muestra la imagen completa en la tarjeta, sin recortarla (diplomas). */
+  entera?: boolean;
+};
+
+/** Reconocimientos de ilustración y artes plásticas, por año. La página muestra primero los más recientes. */
+export const obras: Obra[] = [
+  {
+    titulo: "Cota se cuenta en copla",
+    year: 2020,
+    detalle: "Portada del libro. Primer puesto de la convocatoria.",
+    imagen: "cota-se-cuenta-en-copla.webp",
+    alt: "Portada del libro: una mujer con sombrero rojo escribe frente a un campo verde donde unos niños elevan una cometa",
+    foco: "50% 12%",
+  },
+  {
+    titulo: "Cota: diversidad, cultura y hortalizas",
+    year: 2020,
+    detalle: "Ilustración digital. Mención en el mismo libro.",
+    imagen: "cota-diversidad-cultura-y-hortalizas.webp",
+    alt: "Libro abierto con la ilustración de una persona sentada junto a una figura dorada, con tenis azules y pulseras",
+    foco: "75% 50%",
+  },
+  {
+    titulo: "Cuerpos y palabras",
+    year: 2021,
+    detalle: "Antología poética. Mención de honor de la Biblioteca de Cota.",
+    imagen: "mencion-cuerpos-y-palabras.webp",
+    entera: true,
+    alt: "Mención de honor de la Biblioteca Pública Municipal de Cota a Yuly Dayana Rodríguez Salcedo",
+  },
+  {
+    titulo: "Esencia poética del cotense",
+    year: 2021,
+    detalle: "Ilustración digital. Primera mención en el libro Antología poética.",
+    imagen: "esencia-poetica-del-cotense.webp",
+    alt: "Página 55 del libro: una mujer de espaldas con vestido rojo frente a un fondo hecho con las letras de Cota. Título: Esencia poética del cotense. Autor: Yuly Dayana Rodríguez Salcedo",
+    foco: "50% 30%",
+  },
+  {
+    titulo: "La poesía hace que le salgan alas al corazón",
+    year: 2021,
+    detalle: "Ilustración digital. Segunda mención en el mismo libro.",
+    imagen: "alas-al-corazon.webp",
+    alt: "Página 88 del libro: dibujo en tinta de una mujer con alas y los ojos cerrados que sostiene un corazón rojo; sobre ella flota otro corazón. Título: La poesía hace que le salgan alas al corazón. Autor: Yuly Dayana Rodríguez Salcedo",
+    foco: "50% 38%",
+  },
+  {
+    titulo: "Día artístico",
+    year: 2021,
+    detalle: "Semana de la Juventud de Cota. Diploma de participación.",
+    imagen: "diploma-dia-artistico.webp",
+    entera: true,
+    alt: "Diploma de participación de la Secretaría de Cultura y Juventudes de Cota a Yuly Dayana Rodríguez",
+  },
+  {
+    titulo: "Noche del arte y la cultura",
+    year: 2021,
+    detalle: "Reconocimiento especial en artes plásticas.",
+    imagen: "noche-del-arte-y-la-cultura.webp",
+    alt: "Placa transparente de la Noche del Arte y la Cultura, reconocimiento especial en artes plásticas, Cota 2021",
+    entera: true,
+  },
+  {
+    titulo: "Metamorfosis",
+    year: 2022,
+    detalle: "Fotografía e ilustración. Tercer puesto para la portada del libro Antología Narrativa.",
+    imagen: "metamorfosis-pagina-115.webp",
+    alt: "Página 115 del libro: una figura de espaldas abre los brazos en un campo de flores amarillas y moradas, frente a una casa en ruinas. Título: Metamorfosis. Autor: Yuly Dayana Rodríguez Salcedo. Técnica: Fotografía e ilustración",
+    foco: "50% 62%",
+  },
+  {
+    titulo: "Paisano",
+    year: 2022,
+    detalle: "Pintura, 50 × 70 cm. Mención de honor en el XI Festival de Artes Plásticas y Visuales: Matices de Cota.",
+    imagen: "paisano.webp",
+    alt: "Página 102 del libro del XI Festival de Artes Plásticas y Visuales: Matices de Cota, con el retrato de un pastor alemán en tonos naranjas y azules, el nombre de la artista, su biografía y la descripción de la obra",
+    foco: "50% 10%",
+  },
   {
     titulo: "Mural en Cota",
     year: 2023,
     detalle: "Participación en muralismo. En exhibición detrás de la iglesia.",
+    imagen: "mural-en-cota.webp",
+    alt: "Mural de un rostro dividido en dos mitades, una oscura y una clara, rodeado de máscaras, instrumentos musicales y una paleta de pintura; delante posa una persona de pelo largo",
+    foco: "50% 0%",
   },
 ];
 

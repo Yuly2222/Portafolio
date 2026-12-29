@@ -1,11 +1,15 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Maximize2 } from "lucide-react";
 import TransitionLink from "@/components/TransitionLink";
 import type { Disciplina } from "@/data/site";
 
-/** Marco de visor que se colorea al activarse. `children` es el dibujo o la foto. */
+/**
+ * Marco de visor que se colorea al activarse. `children` es el dibujo o la foto.
+ * Con `href` es un enlace, con `onClick` un botón y sin ninguno, solo un marco.
+ */
 export default function Tarjeta({
   href,
+  onClick,
   mundo,
   titulo,
   descripcion,
@@ -13,7 +17,8 @@ export default function Tarjeta({
   chica = false,
   children,
 }: {
-  href: string;
+  href?: string;
+  onClick?: () => void;
   mundo: Disciplina["slug"];
   titulo: string;
   descripcion: string;
@@ -21,19 +26,23 @@ export default function Tarjeta({
   chica?: boolean;
   children: ReactNode;
 }) {
-  return (
-    <TransitionLink href={href} data-mundo={mundo} className="tarjeta snap-start">
+  const Icono = href ? ArrowUpRight : Maximize2;
+  const contenido = (
+    <>
       <span aria-hidden className="tarjeta-barra" />
-      <span className="flex items-start justify-between gap-4">
-        <span className={`estrecha ${chica ? "text-3xl" : "text-5xl lg:text-[4vw] 2xl:text-6xl"}`}>
+      {/* 7.2: ancho en em de «Reconocimientos», para que quepa junto a la flecha. */}
+      <span className="@container flex items-start justify-between gap-4">
+        <span className={`estrecha ${chica ? "text-3xl" : "text-[min(3.75rem,(100cqi-3.25rem)/7.2)]"}`}>
           {titulo}
         </span>
-        <ArrowUpRight
-          aria-hidden
-          size={chica ? 26 : 34}
-          strokeWidth={2.5}
-          className="tarjeta-flecha shrink-0"
-        />
+        {(href || onClick) && (
+          <Icono
+            aria-hidden
+            size={chica ? 26 : 34}
+            strokeWidth={2.5}
+            className="tarjeta-flecha shrink-0"
+          />
+        )}
       </span>
       <span className={`mt-3 block font-bold leading-snug ${chica ? "" : "lg:text-lg"}`}>
         {descripcion}
@@ -41,6 +50,21 @@ export default function Tarjeta({
       <span className="my-auto block py-4">{children}</span>
       <span className="block font-bold">{pie}</span>
       <span aria-hidden className="tarjeta-barra tarjeta-barra-abajo" />
-    </TransitionLink>
+    </>
   );
+  const marco = { "data-mundo": mundo, className: "tarjeta snap-start text-left" };
+
+  if (href)
+    return (
+      <TransitionLink href={href} {...marco}>
+        {contenido}
+      </TransitionLink>
+    );
+  if (onClick)
+    return (
+      <button type="button" onClick={onClick} {...marco}>
+        {contenido}
+      </button>
+    );
+  return <div {...marco}>{contenido}</div>;
 }

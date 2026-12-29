@@ -7,7 +7,7 @@ export default function HeroShards() {
       preserveAspectRatio="none"
       className="absolute inset-0 h-full w-full"
     >
-      <g fill="var(--rojo)">
+      <g fill="var(--rojo)" className="max-md:[transform:scale(.75,.55)]">
         <path d="M0 0H250L300 210L430 400L330 330L390 440L190 250L60 90L0 60Z" />
         <path d="M0 190L150 330L110 318L215 420L95 352L120 392L0 270Z" />
       </g>

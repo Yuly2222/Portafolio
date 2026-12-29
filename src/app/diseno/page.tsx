@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Dibujo from "@/components/Dibujo";
+import Foto from "@/components/Foto";
 import PageTitle from "@/components/PageTitle";
 import Shards from "@/components/Shards";
 import Tarjeta from "@/components/Tarjeta";
@@ -43,7 +43,7 @@ export default async function Diseno() {
             >
               {portada ? (
                 <span className="tarjeta-foto relative block aspect-[4/3]">
-                  <Image src={portada.src} alt="" fill sizes="17rem" className="object-cover" />
+                  <Foto src={portada.src} alt="" fill sizes="17rem" className="object-cover" />
                 </span>
               ) : (
                 <Dibujo slug={disciplina.slug} />
