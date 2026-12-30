@@ -2,6 +2,8 @@ type Opciones = {
   total: number;
   /** Tras la última pieza vuelve la primera. */
   sinFin: boolean;
+  /** Giro automático, en piezas por segundo (negativo: hacia la derecha). Pide sinFin. */
+  deriva?: number;
   /** Píxeles que avanzan una pieza; sin él, depende del ancho de la zona. */
   paso?: () => number;
   /** Pinta la posición, en piezas; crece sin límite si es sin fin. */
@@ -11,13 +13,16 @@ type Opciones = {
   alTocar: (evento: MouseEvent, centro: number) => void;
 };
 
+/** Tras soltar el dedo, lo que tarda en volver a girar solo. */
+const DESCANSO = 4000;
+
 /**
  * Movimiento común de los carruseles curvos: arrastre, rueda en horizontal y
  * flechas mueven un destino que siempre acaba en una pieza entera.
  */
 export function girar(
   zona: HTMLElement,
-  { total, sinFin, paso, dibujar, alCentrar, alTocar }: Opciones,
+  { total, sinFin, deriva = 0, paso, dibujar, alCentrar, alTocar }: Opciones,
 ) {
   const modulo = (i: number) => ((i % total) + total) % total;
   const reducido = matchMedia("(prefers-reduced-motion: reduce)");
@@ -30,13 +35,36 @@ export function girar(
   let movido = false;
   let arrastre: { id: number; x: number; base: number } | null = null;
 
+  // El giro automático corre mientras no haya ningún motivo para detenerlo.
+  const pausas = new Set(["fuera"]);
+  let descanso = 0;
+  // En celular el giro lento va a 30 cuadros por segundo: deja aire para el scroll.
+  const cadencia = matchMedia("(hover: none)").matches ? 25 : 0;
+  const derivando = () => deriva !== 0 && !pausas.size && !reducido.matches;
+  const pausar = (motivo: string, detener: boolean) => {
+    const antes = derivando();
+    if (detener) pausas.add(motivo);
+    else pausas.delete(motivo);
+    // Mientras gira solo no se avisa cada foto: solo aquella en la que se detiene.
+    if (antes && !derivando()) alCentrar?.(modulo(Math.round(destino)));
+    if (!cuadro && derivando()) {
+      anterior = performance.now();
+      cuadro = requestAnimationFrame(animar);
+    }
+  };
+
   const animar = (ahora: number) => {
+    if (derivando() && ahora - anterior < cadencia) {
+      cuadro = requestAnimationFrame(animar);
+      return;
+    }
     const dt = Math.min(ahora - anterior, 60);
     anterior = ahora;
+    if (derivando()) destino += (deriva * dt) / 1000;
     posicion += (destino - posicion) * (1 - Math.exp(-dt / 100));
     if (Math.abs(destino - posicion) < 0.00035) posicion = destino;
     dibujar(posicion);
-    cuadro = posicion === destino ? 0 : requestAnimationFrame(animar);
+    cuadro = posicion === destino && !derivando() ? 0 : requestAnimationFrame(animar);
   };
   const mover = (nuevo: number) => {
     destino = sinFin ? nuevo : Math.min(total - 1, Math.max(0, nuevo));
@@ -78,13 +106,17 @@ export function girar(
   const presionar = (e: PointerEvent) => {
     if (!e.isPrimary || e.button !== 0) return;
     clearTimeout(espera);
+    clearTimeout(descanso);
+    pausar("dedo", true);
     movido = false;
     arrastre = { id: e.pointerId, x: e.clientX, base: destino };
   };
   const soltar = (e: PointerEvent) => {
     if (arrastre?.id !== e.pointerId) return;
     arrastre = null;
-    ajustar();
+    if (movido || !deriva) ajustar();
+    clearTimeout(descanso);
+    descanso = window.setTimeout(() => pausar("dedo", false), e.pointerType === "mouse" ? 0 : DESCANSO);
   };
   const arrastrar = (e: PointerEvent) => {
     if (arrastre?.id !== e.pointerId) return;
@@ -123,13 +155,40 @@ export function girar(
   zona.addEventListener("click", tocar, { capture: true, signal });
   zona.addEventListener("keydown", tecla, { signal });
 
+  // Solo gira el que cruza la franja central de la pantalla, el que se está mirando.
+  const vista = new IntersectionObserver(
+    (entradas) => pausar("fuera", !entradas[entradas.length - 1].isIntersecting),
+    { rootMargin: "-35% 0px -35% 0px" },
+  );
+  if (deriva) {
+    vista.observe(zona);
+    const cursor = (e: PointerEvent) =>
+      e.pointerType === "mouse" && pausar("cursor", e.type === "pointerenter");
+    zona.addEventListener("pointerenter", cursor, { signal });
+    zona.addEventListener("pointerleave", cursor, { signal });
+    // Con teclado se detiene en una foto entera.
+    zona.addEventListener(
+      "focus",
+      () => {
+        if (!zona.matches(":focus-visible")) return;
+        pausar("foco", true);
+        ajustar();
+      },
+      { signal },
+    );
+    zona.addEventListener("blur", () => pausar("foco", false), { signal });
+  }
+
   return {
     ir,
+    pausar,
     redibujar: () => dibujar(posicion),
     parar: () => {
       control.abort();
       cancelAnimationFrame(cuadro);
       clearTimeout(espera);
+      clearTimeout(descanso);
+      vista.disconnect();
     },
   };
 }

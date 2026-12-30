@@ -73,6 +73,8 @@ dialog::backdrop {
 /* --- Portada ------------------------------------------------------------- */
 
 .portada {
+  /* Fuera de pantalla no se pinta y sus animaciones se detienen. */
+  content-visibility: auto;
   background:
     linear-gradient(transparent 75%, var(--tinta)),
     linear-gradient(150deg, #1d171c 35%, #3a1230 75%, #1d171c);
@@ -107,32 +109,11 @@ dialog::backdrop {
   }
 }
 
-/* Zigzags: solo existen si el sistema permite movimiento. */
-.rayo,
+/* Solo existe si el sistema permite movimiento. */
 .destello {
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Caen todos juntos al abrir; como cada uno tarda distinto en repetirse,
-     después van cayendo por separado. */
-  .rayo {
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: var(--rojo);
-    stroke-miterlimit: 12;
-    animation: rayo-cae 9s linear infinite both;
-  }
-  /* Baja de golpe, se queda un instante y se apaga. */
-  @keyframes rayo-cae {
-    0% { clip-path: inset(0 0 100%); }
-    4%, 100% { clip-path: inset(0); }
-    0%, 9% { opacity: 1; }
-    15%, 100% { opacity: 0; }
-  }
   /* Un solo destello por ciclo: varios seguidos pueden provocar crisis. */
   .destello {
     display: block;
@@ -160,7 +141,7 @@ dialog::backdrop {
     from { transform: scale(1.08) translateY(1.5%); }
   }
   /* Esperan a que termine la animación de carga. */
-  body:has(.intro) :is(.rayo, .destello, .lineas-finas, .portada-video) {
+  body:has(.intro) :is(.destello, .lineas-finas, .portada-video) {
     animation-play-state: paused;
   }
 }
@@ -181,16 +162,232 @@ dialog::backdrop {
   transform: skewX(-12deg);
 }
 
-/* --- Título de cada sección ---------------------------------------------- */
+/* --- Título de cada sección: pantalla de terminal ------------------------- */
 
-.titulo h1 {
-  /* --em: ancho de la palabra en em, para que llene la pantalla */
-  font-size: calc(94vw / var(--em));
+.terminal {
+  /* Fuera de pantalla no se pinta y sus animaciones se detienen. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Deja libres el encabezado y las muescas que cuelgan de él. */
+  padding: 6.5rem clamp(1rem, 7vw, 8rem) 2.5rem;
+  background: #101214;
+  color: var(--mundo);
+  font-family: var(--font-rajdhani), var(--font-archivo), sans-serif;
+}
+/* Puntos a los lados, como los bordes de una ventana. */
+.terminal::before {
+  content: "";
+  position: absolute;
+  inset: 5.5rem 6px 1rem;
+  z-index: -1;
+  background-size: 4px 22px;
+  background-repeat: repeat-y;
+  background-position: left, right;
+  background-image:
+    radial-gradient(circle, var(--mundo) 1.2px, transparent 1.6px),
+    radial-gradient(circle, var(--mundo) 1.2px, transparent 1.6px);
+}
+.terminal-pistas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  opacity: 0.16;
+}
+.terminal-pistas path {
+  vector-effect: non-scaling-stroke;
+}
+.terminal-ficha {
+  justify-self: end;
+  font-weight: 600;
+  border: 2px solid;
+  padding: 0 0.4em;
+  line-height: 1.4;
+}
+.terminal-pantalla {
+  container-type: inline-size;
+  background: #0a0a16;
+}
+.terminal-franja {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: clamp(2.75rem, 5vw, 4rem);
+  padding-inline: 0.5rem;
+  background: var(--mundo);
+  color: var(--tinta);
+}
+.terminal-boton {
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid;
+  font-weight: 600;
   line-height: 1;
-  padding-block: 0.08em;
+}
+/* Zona desbloqueada: aquí está el estado final; la animación, en Movimiento. */
+.candado {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.35em 0.6em;
+  background: var(--tinta);
+  color: var(--mundo);
+  font-size: clamp(0.85rem, 2vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.candado svg {
+  width: 1.15em;
+  overflow: visible;
+}
+.candado-cuerpo {
+  fill: currentColor;
+}
+.candado-arco {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  transform: translateY(-2px) rotate(-28deg);
+  transform-origin: 7.5px 12px;
+}
+.terminal h1 {
+  /* --em: ancho de la palabra en em, para que llene la pantalla */
+  font-size: min(15rem, 94cqi / var(--em));
+  line-height: 1;
+  padding-block: clamp(0.75rem, 2vw, 1.75rem);
   white-space: nowrap;
   text-align: center;
+  font-family: var(--font-archivo), sans-serif;
+  /* El mismo color del nombre en la portada: su fondo y su ilustración, invertidos. */
+  background:
+    linear-gradient(rgb(58 18 48 / 0.55) 0 0),
+    url("/video/ilustracion.webp") 50% 38% / cover;
+  background-clip: text;
+  color: transparent;
+  filter: invert(1);
+}
+.terminal-aviso {
+  margin-top: 0.6rem;
+  border: 2px solid;
+  padding: 0.5rem 0.75rem;
+  background: #0a0a16;
+  font-size: clamp(1.15rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-wrap: pretty;
+}
+.terminal-flechas {
+  fill: currentColor;
+}
+.terminal-flechas path:nth-child(1) { opacity: 1; }
+.terminal-flechas path:nth-child(2) { opacity: 0.7; }
+.terminal-flechas path:nth-child(3) { opacity: 0.4; }
+/* Botones a los otros módulos (Vecinos): del color de su destino. */
+.vecinos {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+.vecino {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7em;
+  min-height: 2.75rem;
+  padding: 0.3em 1em;
+  background: #0a0a16;
+  color: var(--mundo);
+  border: 2px solid;
+  font-family: var(--font-rajdhani), var(--font-archivo), sans-serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* El anterior es el espejo del siguiente: las flechas van primero. */
+.vecino:first-child {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+.vecino:first-child .terminal-flechas {
+  scale: -1 1;
+}
+.vecino:is(:hover, :focus-visible, :active) {
+  background: var(--mundo);
   color: var(--tinta);
+  border-color: var(--mundo);
+}
+.vecino .terminal-flechas {
+  flex: none;
+  height: 0.75em;
+}
+/* En celular van a la par, con el nombre debajo. */
+@media (max-width: 48rem) {
+  .vecinos:not(.vecinos-grandes) .vecino {
+    flex: 1;
+    gap: 0.3em;
+    padding-inline: 0.5em;
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+  .vecinos:not(.vecinos-grandes) strong {
+    display: block;
+  }
+}
+.vecinos-grandes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0 clamp(1rem, 2.2vw, 2rem) 2rem;
+}
+.vecinos-grandes .vecino {
+  padding: 1.25rem clamp(1rem, 2.5vw, 2.5rem);
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+}
+.vecinos-grandes strong {
+  display: block;
+  /* Aire para la tilde de la Ñ. */
+  margin-top: 0.16em;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 9vw;
+}
+.vecinos-grandes .terminal-flechas {
+  height: clamp(1.5rem, 3.5vw, 3.5rem);
+}
+@media (min-width: 48rem) {
+  .vecinos-grandes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vecinos-grandes strong {
+    font-size: min(5rem, 4.2vw);
+  }
+  .vecinos-grandes .vecino:last-child {
+    justify-content: flex-end;
+    text-align: right;
+  }
+}
+
+.terminal-mira {
+  width: clamp(1.75rem, 4vw, 3.5rem);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
 }
 
 /* --- Animación de carga --------------------------------------------------- */
@@ -421,6 +618,18 @@ dialog::backdrop {
   --g: var(--acento);
   --flecha: 1;
 }
+/* Sin cursor (celular) se enciende la tarjeta que está en el centro. */
+@media (hover: none) {
+  .tarjeta[data-centro] {
+    --fondo: var(--mundo);
+    --linea: var(--tinta);
+    --a: var(--hueso);
+    --b: #9a9cb8;
+    --c: #2b2a45;
+    --g: var(--acento);
+    --flecha: 1;
+  }
+}
 /* Barra del marco: gruesa en las esquinas, con tres puntos al centro. */
 .tarjeta-barra {
   position: absolute;
@@ -448,6 +657,57 @@ dialog::backdrop {
 }
 .tarjeta-flecha {
   opacity: var(--flecha);
+}
+
+/* Vidrio roto (lib/grieta.ts): solo se crea si el sistema permite movimiento. */
+.grieta,
+.grieta svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.grieta path {
+  fill: none;
+  stroke-linejoin: bevel;
+}
+.grieta-sombra path {
+  stroke: var(--tinta);
+  stroke-width: 3.5;
+}
+.grieta-filo path {
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.grieta :is(.grieta-sombra, .grieta-filo) path {
+  stroke-dasharray: 1;
+  animation: grieta-corre 0.24s cubic-bezier(0.1, 0.8, 0.3, 1) both;
+}
+.grieta .grieta-esquirlas path {
+  fill: #fff;
+}
+.grieta-esquirlas {
+  animation: grieta-aparece 0.15s 0.12s both;
+}
+.grieta .grieta-hueco {
+  fill: var(--tinta);
+  stroke: #fff;
+  stroke-width: 1.4;
+  animation: grieta-aparece 0.08s both;
+}
+/* Marca el golpe en la captura de la transición. */
+.grieta-centro {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  view-transition-name: grieta;
+}
+@keyframes grieta-corre {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes grieta-aparece {
+  from { opacity: 0; }
 }
 
 /* Tarjetas en curva (FilaCurva): todas en la misma celda; el giro las reparte. */
@@ -559,22 +819,89 @@ dialog::backdrop {
   }
 }
 
-@keyframes tarjeta-encendida {
-  from,
-  to {
-    --fondo: var(--mundo);
-    --linea: var(--tinta);
-    --a: var(--hueso);
-    --b: #9a9cb8;
-    --c: #2b2a45;
-    --g: var(--acento);
-    --flecha: 1;
-  }
-}
-
 /* --- Movimiento ----------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Terminal: las flechas se encienden en cadena y las miras y los botones de la
+     franja van tomando los colores de las otras disciplinas. A saltos, no en
+     continuo: así solo se repinta unas pocas veces por ciclo. */
+  .terminal-flechas path {
+    animation: terminal-pulso 1.8s steps(1) infinite;
+  }
+  .terminal-flechas path:nth-child(2) { animation-delay: 0.3s; }
+  .terminal-flechas path:nth-child(3) { animation-delay: 0.6s; }
+  @keyframes terminal-pulso {
+    0% { opacity: 1; }
+    33% { opacity: 0.6; }
+    66%, 100% { opacity: 0.3; }
+  }
+  /* Zona desbloqueada, como en un videojuego: el candado aparece cerrado, forcejea,
+     se abre, un brillo cruza la franja y se escribe el aviso. */
+  .candado {
+    animation: candado-entra 0.25s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .candado svg {
+    animation: candado-forcejea 0.4s 1.15s both;
+  }
+  .candado-arco {
+    animation: candado-abre 0.25s 1.6s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+  }
+  .candado-texto {
+    animation: candado-escribe 0.45s 1.75s steps(12) both;
+  }
+  .terminal-franja::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.85) 50%, transparent 65%);
+    transform: translateX(-100%);
+    animation: candado-brillo 0.7s 1.65s ease-out both;
+  }
+  @keyframes candado-entra {
+    from { opacity: 0; transform: scale(1.6); }
+  }
+  @keyframes candado-forcejea {
+    0%, 100% { transform: none; }
+    20%, 60% { transform: translateX(-12%) rotate(-10deg); }
+    40%, 80% { transform: translateX(12%) rotate(10deg); }
+  }
+  @keyframes candado-abre {
+    from { transform: none; }
+  }
+  @keyframes candado-escribe {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes candado-brillo {
+    to { transform: translateX(100%); }
+  }
+  /* Espera a que termine la animación de carga. */
+  body:has(.intro) :is(.candado, .candado *, .terminal-franja::after) {
+    animation-play-state: paused;
+  }
+
+  .terminal-mira {
+    animation: terminal-color 6s steps(1) infinite;
+  }
+  .terminal-mira:nth-of-type(3) { animation-delay: 0.4s; }
+  .terminal-mira:nth-of-type(4) { animation-delay: 0.8s; }
+  @keyframes terminal-color {
+    0%, 100% { color: var(--mundo); }
+    40% { color: var(--cian); }
+    55% { color: var(--amarillo); }
+    70% { color: var(--magenta); }
+    85% { color: var(--mundo); }
+  }
+  .terminal-boton {
+    animation: terminal-boton 4.5s steps(1) infinite;
+  }
+  .terminal-boton:nth-child(2) { animation-delay: 1.5s; }
+  .terminal-boton:nth-child(3) { animation-delay: 3s; }
+  @keyframes terminal-boton {
+    0% { background: var(--tinta); color: var(--mundo); }
+    33%, 100% { background: none; color: inherit; }
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -608,27 +935,6 @@ dialog::backdrop {
       opacity 0.25s;
   }
 
-  /* Sin cursor (celular) se enciende la tarjeta que pasa por el centro. */
-  @media (hover: none) {
-    @supports (animation-timeline: view()) {
-      .tarjeta {
-        animation: tarjeta-encendida linear;
-        animation-timeline: view();
-        animation-range: cover 36% cover 64%;
-      }
-      /* En la fila de proyectos el recorrido es horizontal. */
-      .fila-tarjetas .tarjeta {
-        animation-timeline: view(inline);
-      }
-      .fila-tarjetas[data-curva] .tarjeta {
-        animation: none;
-      }
-      .fila-tarjetas[data-curva] .tarjeta[data-centro] {
-        animation: tarjeta-encendida 1s both;
-      }
-    }
-  }
-
   /* Cambio de página: la vieja se va primero y deja ver el magenta. */
   ::view-transition {
     background: var(--magenta);
@@ -640,5 +946,20 @@ dialog::backdrop {
   ::view-transition-new(root) {
     animation: barras-entran 0.55s 0.14s cubic-bezier(0.5, 0, 0.3, 1) both;
     mix-blend-mode: normal;
+  }
+
+  /* Por la grieta de una tarjeta: el zoom lo anima lib/grieta.ts. */
+  [data-grieta]::view-transition {
+    background: var(--tinta);
+  }
+  [data-grieta]::view-transition-old(root) {
+    z-index: 1;
+    animation: none;
+  }
+  [data-grieta]::view-transition-new(root) {
+    animation: none;
+  }
+  ::view-transition-group(grieta) {
+    opacity: 0;
   }
 }

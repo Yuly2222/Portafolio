@@ -5,6 +5,7 @@ import Foto from "@/components/Foto";
 import PageTitle from "@/components/PageTitle";
 import Shards from "@/components/Shards";
 import Tarjeta from "@/components/Tarjeta";
+import Vecinos from "@/components/Vecinos";
 import { disciplinas, proyectos } from "@/data/site";
 import { getPhotos } from "@/lib/photos";
 
@@ -53,6 +54,7 @@ export default async function Diseno() {
           ))}
         </FilaCurva>
       </section>
+      <Vecinos slug={disciplina.slug} grande />
     </div>
   );
 }

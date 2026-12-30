@@ -9,6 +9,10 @@ import type { Photo } from "@/lib/photos";
 const RADIO = 2.15;
 const CAMARA = 1.85;
 const ANGULO_MAX = 1.3;
+/** Ancho de una foto más su separación, en anchos de foto. */
+const PASO = 1.068;
+/** Fotos por segundo que pasan solas. */
+const VELOCIDAD = 0.14;
 
 /** Punto de la tira (x, desde el centro) visto en la curva: posición y escala. */
 function proyectar(x: number, c: number) {
@@ -18,14 +22,23 @@ function proyectar(x: number, c: number) {
 }
 
 /**
- * Carrusel sin fin en el que las fotos se curvan hacia los lados. Se mueve al
+ * Carrusel sin fin en el que las fotos se curvan hacia los lados. Gira solo y se
+ * detiene al señalarlo, tocarlo o enfocarlo. También se mueve al
  * arrastrar, con la rueda en horizontal o con las flechas; tocar la foto del
  * centro la amplía y tocar una de los lados la trae al centro.
  */
-export default function Carrusel({ photos, titulo }: { photos: Photo[]; titulo: string }) {
+export default function Carrusel({
+  photos,
+  titulo,
+  sentido,
+}: {
+  photos: Photo[];
+  titulo: string;
+  sentido: "izquierda" | "derecha";
+}) {
   const zonaRef = useRef<HTMLDivElement>(null);
   const lienzoRef = useRef<HTMLCanvasElement>(null);
-  const irRef = useRef<(indice: number) => void>(() => {});
+  const giroRef = useRef<ReturnType<typeof girar>>(null);
   const [centro, setCentro] = useState(0);
   const [abierta, setAbierta] = useState<number | null>(null);
 
@@ -37,29 +50,31 @@ export default function Carrusel({ photos, titulo }: { photos: Photo[]; titulo: 
 
     const total = photos.length;
     const modulo = (i: number) => ((i % total) + total) % total;
-    const imagenes: (HTMLImageElement | undefined)[] = [];
+    const imagenes: (ImageBitmap | undefined)[] = [];
     let montado = true;
     let listo = false;
     let ancho = 0;
     let alto = 0;
     let c = 0;
+    let vista = 0;
 
     const dibujar = (posicion: number) => {
+      vista = posicion;
       const dpr = Math.min(2, devicePixelRatio);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, ancho, alto);
       if (!listo) return;
-      const paso = c * 1.068;
+      const paso = c * PASO;
       const altura = c * 0.68;
-      const cortes = Math.ceil(c / 5);
+      const cortes = Math.ceil(c / 9);
       const cerca = Math.round(posicion);
-      const alcance = Math.ceil((ANGULO_MAX * RADIO) / 1.068) + 1;
+      const alcance = Math.ceil((ANGULO_MAX * RADIO) / PASO) + 1;
       // De los lados al centro, para que la foto central quede encima.
       for (let d = alcance; d >= 0; d--) {
         for (const i of d ? [cerca - d, cerca + d] : [cerca]) {
           const img = imagenes[modulo(i)];
           if (!img) continue;
-          const { naturalWidth: w, naturalHeight: h } = img;
+          const { width: w, height: h } = img;
           const sw = Math.min(w, h / 0.68);
           const sh = sw * 0.68;
           const sx = (w - sw) / 2;
@@ -68,7 +83,8 @@ export default function Carrusel({ photos, titulo }: { photos: Photo[]; titulo: 
           let a = proyectar(inicio, c);
           for (let k = 0; k < cortes; k++) {
             const b = proyectar(inicio + ((k + 1) * c) / cortes, c);
-            if (Math.abs(a.angulo) <= ANGULO_MAX && Math.abs(b.angulo) <= ANGULO_MAX && b.x > a.x) {
+            const enLienzo = b.x > -ancho / 2 && a.x < ancho / 2;
+            if (enLienzo && Math.abs(a.angulo) <= ANGULO_MAX && Math.abs(b.angulo) <= ANGULO_MAX && b.x > a.x) {
               const al = (altura * (a.escala + b.escala)) / 2;
               // 0.45 px de más entre cortes: sin rayas.
               const solape = k < cortes - 1 ? 0.45 : 0;
@@ -93,15 +109,20 @@ export default function Carrusel({ photos, titulo }: { photos: Photo[]; titulo: 
     const giro = girar(zona, {
       total,
       sinFin: true,
+      deriva: sentido === "izquierda" ? VELOCIDAD : -VELOCIDAD,
       dibujar,
       alCentrar: setCentro,
-      alTocar: (e, actual) => {
+      alTocar: (e) => {
         const x = e.clientX - zona.getBoundingClientRect().left - ancho / 2;
-        if (Math.abs(x) <= proyectar(c / 2, c).x) setAbierta(actual);
-        else giro.ir(modulo(actual + Math.sign(x)));
+        // Puede haberse detenido entre dos fotos: cuenta la que se ve en el medio.
+        const i = Math.round(vista);
+        const borde = (lado: number) => proyectar((i - vista) * c * PASO + (lado * c) / 2, c).x;
+        const salto = x < borde(-1) ? -1 : x > borde(1) ? 1 : 0;
+        giro.ir(modulo(i + salto));
+        if (!salto) setAbierta(modulo(i));
       },
     });
-    irRef.current = giro.ir;
+    giroRef.current = giro;
 
     const medir = new ResizeObserver(() => {
       ancho = zona.clientWidth;
@@ -130,7 +151,17 @@ export default function Carrusel({ photos, titulo }: { photos: Photo[]; titulo: 
       const img = new window.Image();
       img.src = elegida.currentSrc || props.src;
       await img.decode().catch(() => {});
-      if (montado && img.naturalWidth) imagenes[i] = img;
+      if (!montado || !img.naturalWidth) return;
+      // Copia al tamaño en que se ve: reducir la foto en cada cuadro es lo más caro.
+      // ponytail: no se rehace al agrandar la ventana; recargar basta.
+      const visible = Math.min(img.naturalWidth, img.naturalHeight / 0.68);
+      const k = Math.min(1, (c * Math.min(2, devicePixelRatio)) / visible);
+      const copia = await createImageBitmap(img, {
+        resizeWidth: Math.max(1, Math.round(img.naturalWidth * k)),
+        resizeHeight: Math.max(1, Math.round(img.naturalHeight * k)),
+        resizeQuality: "high",
+      }).catch(() => undefined);
+      if (montado) imagenes[i] = copia;
     };
     const cercania = new IntersectionObserver(
       async ([entrada]) => {
@@ -157,7 +188,9 @@ export default function Carrusel({ photos, titulo }: { photos: Photo[]; titulo: 
       medir.disconnect();
       cercania.disconnect();
     };
-  }, [photos]);
+  }, [photos, sentido]);
+
+  useEffect(() => giroRef.current?.pausar("ampliada", abierta !== null), [abierta]);
 
   return (
     <>
@@ -185,7 +218,7 @@ export default function Carrusel({ photos, titulo }: { photos: Photo[]; titulo: 
         onClose={() => setAbierta(null)}
         onIndexChange={(i) => {
           setAbierta(i);
-          irRef.current(i);
+          giroRef.current?.ir(i);
         }}
       />
     </>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Obras from "@/components/Obras";
 import PageTitle from "@/components/PageTitle";
 import Shards from "@/components/Shards";
+import Vecinos from "@/components/Vecinos";
 import { disciplinas, obras } from "@/data/site";
 import { getPhotos } from "@/lib/photos";
 
@@ -29,6 +30,7 @@ export default async function Reconocimientos() {
         </h2>
         <Obras obras={conFoto} />
       </section>
+      <Vecinos slug={disciplina.slug} grande />
     </div>
   );
 }

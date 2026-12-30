@@ -1,5 +1,6 @@
 import Foto from "@/components/Foto";
 import Dibujo from "@/components/Dibujo";
+import EnPantalla from "@/components/EnPantalla";
 import HeroShards from "@/components/HeroShards";
 import Shards from "@/components/Shards";
 import Tarjeta from "@/components/Tarjeta";
@@ -22,6 +23,7 @@ export default async function Home() {
 
   return (
     <>
+      <EnPantalla />
       <section className="portada relative flex min-h-[88svh] flex-col justify-end overflow-hidden px-[3vw] pb-16 pt-24 md:min-h-svh md:pb-20">
         <div aria-hidden className="portada-video">
           <video
@@ -59,7 +61,7 @@ export default async function Home() {
               src={retrato.src}
               alt={`Retrato de ${siteConfig.name}`}
               fill
-              sizes="(min-width: 768px) 100vw, 200vw"
+              sizes="100vw"
               className="object-cover object-[78%_50%]"
             />
           </div>
@@ -94,6 +96,7 @@ export default async function Home() {
               titulo={label}
               descripcion={descripcion}
               pie={totales[slug]}
+              rompe
             >
               <Dibujo slug={slug} />
             </Tarjeta>

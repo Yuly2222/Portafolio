@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Rajdhani } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Intro from "@/components/Intro";
@@ -11,6 +11,14 @@ const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
   axes: ["wdth"],
+});
+
+/** Solo para los títulos de terminal (PageTitle). */
+const rajdhani = Rajdhani({
+  variable: "--font-rajdhani",
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  preload: false,
 });
 
 const title = `${siteConfig.name} — ${siteConfig.role}`;
@@ -33,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       data-scroll-behavior="smooth"
-      className={`${archivo.variable} antialiased`}
+      className={`${archivo.variable} ${rajdhani.variable} antialiased`}
     >
       <body className="font-sans">
         <Intro />

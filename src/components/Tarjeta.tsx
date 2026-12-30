@@ -6,6 +6,7 @@ import type { Disciplina } from "@/data/site";
 /**
  * Marco de visor que se colorea al activarse. `children` es el dibujo o la foto.
  * Con `href` es un enlace, con `onClick` un botón y sin ninguno, solo un marco.
+ * `rompe`: el enlace se agrieta como un vidrio al oprimirlo.
  */
 export default function Tarjeta({
   href,
@@ -15,6 +16,7 @@ export default function Tarjeta({
   descripcion,
   pie,
   chica = false,
+  rompe = false,
   children,
 }: {
   href?: string;
@@ -24,6 +26,7 @@ export default function Tarjeta({
   descripcion: string;
   pie: string;
   chica?: boolean;
+  rompe?: boolean;
   children: ReactNode;
 }) {
   const Icono = href ? ArrowUpRight : Maximize2;
@@ -56,7 +59,7 @@ export default function Tarjeta({
 
   if (href)
     return (
-      <TransitionLink href={href} {...marco}>
+      <TransitionLink href={href} rompe={rompe} {...marco}>
         {contenido}
       </TransitionLink>
     );
